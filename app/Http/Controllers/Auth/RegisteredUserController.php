@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
-use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
@@ -25,8 +24,6 @@ class RegisteredUserController extends Controller
 
     /**
      * Handle an incoming registration request.
-     *
-     * @throws ValidationException
      */
     public function store(Request $request): RedirectResponse
     {
@@ -34,7 +31,17 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'admin_code' => ['required', 'string'],
         ]);
+
+        $expectedCode = (string) config('auth.admin_register_code');
+        $providedCode = (string) $request->input('admin_code');
+
+        if ($expectedCode === '' || ! hash_equals($expectedCode, $providedCode)) {
+            return back()
+                ->withInput($request->except(['password', 'password_confirmation', 'admin_code']))
+                ->withErrors(['admin_code' => 'El código de administrador es inválido o no está autorizado.']);
+        }
 
         $user = User::create([
             'name' => $request->name,
