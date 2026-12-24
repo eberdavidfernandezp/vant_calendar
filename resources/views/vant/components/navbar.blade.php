@@ -5,7 +5,7 @@
     <div class="desktop-nav">
         <nav id="desktopNavMenu" class="flex items-center space-x-6 md:space-x-10 text-xs md:text-sm font-extrabold tracking-wider uppercase text-black transition-colors duration-300">
             <a href="{{ route('vant.home') }}" class="vant-nav-item border-b-2 border-current pb-0.5 tracking-widest font-black transition-colors duration-300">HOME</a>
-            <a href="portfolio" class="vant-nav-item hover:opacity-70 transition opacity-80">PORTFOLIO</a>
+            <a href="{{ route('vant.portfolio') }}" class="vant-nav-item hover:opacity-70 transition opacity-80">PORTFOLIO</a>
             <a href="{{ route('calendar.index') }}" class="vant-nav-item hover:opacity-70 transition opacity-80 vantcalendar">VANT CALENDAR</a>
             <!-- Agregada la clase nav-theme-light por defecto aquí -->
             <a href="{{ route('vant.home') }}#plans" id="vantPlansBtn" class="vant-nav-btn border-2 px-4 py-1.5 rounded-full font-bold transition-all tracking-widest nav-theme-light">
@@ -15,6 +15,8 @@
     </div>
 
 </header>
+
+<button type="button" id="vantOpenMenuBtn" aria-label="Abrir menú" class="mobile-toggle-btn" style="display:none; position:fixed; top:14px; right:14px; z-index:41; width:44px; height:44px; align-items:center; justify-content:center; background:#1C1C1E; color:#F0F1F2; border:1px solid #6E6E73; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.35); font-size:1.4rem;">☰</button>
 
 <!-- MENÚ MÓVIL -->
 <div id="vantMobileMenu" 
@@ -30,7 +32,7 @@
         </div>
         <nav style="display: flex; flex-direction: column; gap: 2rem; font-size: 1rem; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase;">
             <a href="{{ route('vant.home') }}" class="vant-nav-link" style="color: #F0F1F2; text-decoration: none;">HOME</a>
-            <a href="portfolio" class="vant-nav-link" style="color: #BFC0C0; text-decoration: none;">PORTFOLIO</a>
+            <a href="{{ route('vant.portfolio') }}" class="vant-nav-link" style="color: #BFC0C0; text-decoration: none;">PORTFOLIO</a>
             <a href="{{ route('calendar.index') }}" class="vant-nav-link" style="color: #5A738E; text-decoration: none;">VANT CALENDAR</a>
         </nav>
     </div>

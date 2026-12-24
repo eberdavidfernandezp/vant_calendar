@@ -116,6 +116,6 @@ return [
     */
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
-    'admin_register_code' => env('VANT_ADMIN_REGISTER_CODE', 'VANT-ADMIN-2026-X9'),
+    'admin_register_code' => env('VANT_ADMIN_REGISTER_CODE'),
 ];
 

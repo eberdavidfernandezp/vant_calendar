@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [VantEcosystemController::class, 'home'])->name('vant.home');
 Route::get('/quienes-somos', [VantEcosystemController::class, 'about'])->name('vant.about');
 Route::get('/portfolio', [VantEcosystemController::class, 'portfolio'])->name('vant.portfolio');
+Route::get('/portfolio/{project}', [VantEcosystemController::class, 'portfolioShow'])->name('vant.portfolio.show');
 Route::get('/chat-cotizacion', [VantEcosystemController::class, 'chatQuote'])->name('vant.chat');
 
 // Endpoint para el despacho del Chat a WhatsApp o Gmail
@@ -42,8 +43,12 @@ Route::middleware(['auth', 'can:manage-portfolio'])->prefix('admin/portfolio')->
     Route::get('/{project}/edit', 'edit')->name('edit');
     Route::put('/{project}', 'update')->name('update');
     Route::delete('/{project}', 'destroy')->name('destroy');
-    Route::patch('/{project}/toggle-visibility', 'toggleVisibility')->name('toggleVisibility');
+    Route::patch('/{project}/toggle-visibility', 'toggleVisibility')->name('toggle');
 });
+
+Route::get('/terminos', [VantEcosystemController::class, 'terms'])->name('vant.terms');
+Route::get('/privacidad', [VantEcosystemController::class, 'privacy'])->name('vant.privacy');
+Route::get('/contacto', [VantEcosystemController::class, 'contact'])->name('vant.contact');
 
 // Redirección dinámica de Códigos QR / Placas NFC
 Route::get('/q/{slug}', [VantEcosystemController::class, 'redirectQr'])->name('vant.qr.redirect');

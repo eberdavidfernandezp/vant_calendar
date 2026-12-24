@@ -1,5 +1,5 @@
-<div class="md:hidden">
-  <button id="vantCalendarOpenMenuBtn" type="button" aria-label="Menú" aria-expanded="false" class="border border-[#6E6E73]/40 bg-[#1C1C1E]/80 backdrop-blur-md rounded-lg p-2 text-[#F0F1F2] w-10 h-10">☰</button>
+<div>
+  <button id="vantCalendarOpenMenuBtn" type="button" aria-label="Menú" aria-expanded="false" class="w-10 h-10 rounded-lg border border-[#6E6E73]/50 shadow-md bg-white dark:bg-[#2C2C2E] text-[#1C1C1E] dark:text-[#F0F1F2] text-xl hover:text-[#5A738E] hover:scale-105 transition">☰</button>
   <div id="vcOverlay" style="display:none" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"></div>
   <aside id="vantCalendarMobileDrawer" inert style="transform:translateX(100%);transition:transform .3s cubic-bezier(0.16,1,0.3,1)" class="fixed top-0 right-0 bottom-0 z-50 w-72 bg-[#1C1C1E] text-[#F0F1F2] p-6 space-y-2">
     <button type="button" data-close class="block ml-auto text-xl" aria-label="Cerrar">✕</button>

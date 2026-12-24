@@ -89,7 +89,7 @@
                     </a>
 
                     <!-- email -->
-                    <a href="#" target="_blank" class="flex items-center space-x-3 hover:text-[#5A738E] transition-colors duration-300 w-fit group">
+                    <a href="mailto:eberdfp@gmail.com" class="flex items-center space-x-3 hover:text-[#5A738E] transition-colors duration-300 w-fit group">
                         <span class="material-symbols-outlined">
 mail
 </span>
@@ -112,3 +112,6 @@ mail
     <!-- ELEMENTO DECORATIVO DE FONDO (GRADIENTE SUTIL) -->
     <div class="absolute inset-0 bg-gradient-to-tr from-[#dedfe2] to-[#f4f4f5] pointer-events-none z-0"></div>
 </section>
+<nav class="flex flex-wrap justify-center gap-4 py-4 text-xs bg-[#1C1C1E] text-[#BFC0C0]">
+    <a href="{{ route('vant.terms') }}">Términos</a><a href="{{ route('vant.privacy') }}">Privacidad</a><a href="{{ route('vant.contact') }}">Contacto</a>
+</nav>

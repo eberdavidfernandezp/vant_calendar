@@ -2,7 +2,7 @@
 
 return [
 
-    'vant_admin_email' => env('VANT_ADMIN_EMAIL'),
+    'vant_admin_email' => env('VANT_ADMIN_EMAIL') ?: 'eberdfp@gmail.com',
 
     /*
     |--------------------------------------------------------------------------

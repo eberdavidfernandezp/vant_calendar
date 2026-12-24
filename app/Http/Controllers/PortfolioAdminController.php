@@ -17,22 +17,22 @@ class PortfolioAdminController extends Controller {
     }
     public function toggleVisibility(PortfolioProject $project) {
         $project->update(['is_public' => !$project->is_public]);
-        return back()->with('ok', 'Visibilidad actualizada.');
+        return back()->with('success', $project->is_public ? 'Proyecto publicado en el portfolio.' : 'Proyecto ocultado del portfolio.');
     }
     private function save(Request $request, PortfolioProject $project) {
         $data = $request->validate([
-            'client_name' => 'required|string|max:100', 'industry' => 'required|string|max:100',
-            'category' => 'required|in:web,visual,identidad', 'status' => 'required|in:completed,in_progress',
-            'plan_used' => 'required|string|max:60', 'timeframe' => 'nullable|string|max:50',
-            'challenge' => 'required|string|max:1000', 'solution' => 'required|string|max:1000',
+            'client_name' => 'required|string|max:100',
+            'category' => 'required|in:'.implode(',', array_keys(PortfolioProject::CATEGORIES)),
+            'status' => 'required|in:completed,in_progress',
+            'short_result' => 'required|string|max:140',
             'before_label' => 'nullable|string|max:160', 'after_label' => 'nullable|string|max:160',
-            'metrics' => 'required|array|size:3', 'metrics.*.label' => 'nullable|string|max:30', 'metrics.*.value' => 'nullable|string|max:20',
-            'client_quote' => 'nullable|string|max:500', 'live_url' => 'nullable|url:http,https|max:255',
-            'sort_order' => 'nullable|integer|min:0|max:9999', 'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
-        ]);
-        $data['metrics_json'] = array_values(array_filter($data['metrics'], fn ($m) => ($m['label'] ?? '') !== '' && ($m['value'] ?? '') !== ''));
-        unset($data['metrics'], $data['image']);
-        $data['sort_order'] ??= 0;
+            'plan_used' => 'required|string|max:60', 'live_url' => 'nullable|url:http,https|max:255',
+            'instagram_posts' => 'nullable|array|max:5',
+            'instagram_posts.*' => ['nullable', 'url', 'max:500', 'regex:~^https://(www\.)?instagram\.com/(p|reel)/[A-Za-z0-9_-]+/?(\?.*)?$~'],
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+        ], ['instagram_posts.*.regex' => 'Usa un enlace de publicación o reel: https://www.instagram.com/p/... o /reel/...']);
+        unset($data['image']);
+        $data['instagram_posts'] = array_values(array_map(fn ($u) => strtok($u, '?'), array_filter($data['instagram_posts'] ?? [])));
         $data['is_public'] = $request->boolean('is_public');
         if ($file = $request->file('image')) {
             $name = Str::uuid().'.'.$file->extension();

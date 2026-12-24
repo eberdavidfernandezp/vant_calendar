@@ -51,6 +51,7 @@
 
     <main class="flex-1 w-full px-4 sm:px-6 md:px-12 pt-20 pb-8">
   <div class="w-full max-w-xl mx-auto flex flex-col gap-4 text-[#F0F1F2]">
+    <a href="{{ route('vant.home') }}" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6E6E73] hover:text-[#F0F1F2]">← Volver</a>
     <div class="w-full bg-[#2C2C2E] border border-[#6E6E73]/40 p-4 sm:p-5 rounded-xl text-sm break-words">
       <p class="text-[#5A738E] text-xs font-mono mb-1">// ASISTENTE DE PROYECTOS</p>
       <p>¿Los planes START, PRO o PREMIUM se ajustan a tu proyecto?</p>
@@ -91,7 +92,7 @@
       </div>
       <div>
         <label for="message" class="block text-[11px] font-mono uppercase tracking-wider text-[#BFC0C0] mb-1.5">Requerimiento</label>
-        <textarea class="w-full bg-[#1C1C1E] border border-[#6E6E73] text-[#F0F1F2] text-base sm:text-sm px-4 py-3 rounded-lg" id="message" name="message" rows="4" placeholder="Describe tu requerimiento (mínimo 15 caracteres)" required minlength="15" maxlength="600"></textarea>
+        <textarea class="w-full bg-[#1C1C1E] border border-[#6E6E73] text-[#F0F1F2] text-base sm:text-sm px-4 py-3 rounded-lg" id="message" name="message" rows="4" placeholder="Describe tu requerimiento (mínimo 15 caracteres)" required minlength="15" maxlength="600">{{ request()->filled('proyecto') ? 'Quiero un sistema similar al de '.\Illuminate\Support\Str::limit((string) request('proyecto'), 100) : '' }}</textarea>
       </div>
       <button id="btnMail" class="hidden md:block w-full bg-[#5A738E] rounded-lg p-3 font-bold">Enviar cotización por correo</button>
       <div class="grid grid-cols-1 gap-3 md:hidden"><button id="btnWa" class="w-full bg-[#25D366] text-black rounded-lg p-3 font-bold">Enviar solicitud por WhatsApp</button></div>

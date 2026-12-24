@@ -92,6 +92,15 @@
     </form>
 
     <script>
+        // Ojo para ver u ocultar las contraseñas.
+        ['password', 'password_confirmation'].forEach(id => {
+            const i = document.getElementById(id);
+            if (!i) return;
+            const b = document.createElement('button');
+            b.type = 'button'; b.textContent = '👁 Mostrar / ocultar'; b.className = 'mt-1 text-xs text-[#6E6E73]';
+            b.onclick = () => i.type = i.type === 'password' ? 'text' : 'password';
+            i.after(b);
+        });
         function toggleAdminCode() {
             const input = document.getElementById('admin_code');
             input.type = input.type === 'password' ? 'text' : 'password';

@@ -79,9 +79,9 @@
                                 Este mensaje fue enviado a {{ $recipientEmail ?? 'ti' }}.
                             </p>
                             <p style="margin: 0 0 8px 0;">
-                                <a href="https://www.vantvzla.com" style="color: #6E6E73; text-decoration: underline;">Términos</a> &nbsp;·&nbsp;
-                                <a href="https://www.vantvzla.com" style="color: #6E6E73; text-decoration: underline;">Privacidad</a> &nbsp;·&nbsp;
-                                <a href="https://www.vantvzla.com/chat-cotizacion?custom=1" style="color: #6E6E73; text-decoration: underline;">Contacto</a>
+                                <a href="{{ route('vant.terms') }}" style="color: #6E6E73; text-decoration: underline;">Términos</a> &nbsp;·&nbsp;
+                                <a href="{{ route('vant.privacy') }}" style="color: #6E6E73; text-decoration: underline;">Privacidad</a> &nbsp;·&nbsp;
+                                <a href="{{ route('vant.contact') }}" style="color: #6E6E73; text-decoration: underline;">Contacto</a>
                             </p>
                             <p style="margin: 0;">
                                 VANT | VENEZUELA · Mérida, Venezuela · &copy; {{ date('Y') }} Todos los derechos reservados.

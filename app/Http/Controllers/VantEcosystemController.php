@@ -46,14 +46,16 @@ class VantEcosystemController extends Controller
         }
 
         try {
-            Mail::raw($resumen, fn ($m) => $m->to(config('mail.vant_admin_email'))->replyTo($d['client_email'])->subject('[COTIZACIÓN A MEDIDA] VANT'));
+            Mail::send('emails.admin_notification', ['titulo' => 'Nueva cotización a medida', 'recipientEmail' => config('mail.vant_admin_email'), 'datos' => [
+                'Cliente / Marca' => $d['client_name'], 'Correo' => $d['client_email'], 'Proyecto' => $d['project_type'], 'Presupuesto' => $d['budget_range'], 'Requerimiento' => $d['message'],
+            ]], fn ($m) => $m->to(config('mail.vant_admin_email'))->replyTo($d['client_email'])->subject('[COTIZACIÓN A MEDIDA] VANT'));
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::error('SMTP dispatchLead error: '.$e->getMessage());
             return response()->json(['status' => 'error', 'message' => 'No pudimos enviar el correo. Escríbenos por WhatsApp al +58 412 077 0039.'], 500);
         }
         $mensaje = 'Tu solicitud fue enviada exitosamente. Te enviamos una confirmación a tu correo.';
         try {
-            Mail::raw('Recibimos tu requerimiento a medida. Te responderemos en breve. — VANT | VENEZUELA',
+            Mail::send('emails.quote_autoresponse', ['planName' => 'Cotización a medida', 'recipientEmail' => $d['client_email']],
                 fn ($m) => $m->to($d['client_email'])->subject('VANT — Solicitud recibida'));
         } catch (\Throwable $e) {
             report($e);
@@ -62,6 +64,16 @@ class VantEcosystemController extends Controller
 
         return response()->json(['status' => 'success', 'method' => 'smtp', 'message' => $mensaje]);
     }
+    public function terms() { return view('vant.terms'); }
+    public function privacy() { return view('vant.privacy'); }
+    public function contact() { return view('vant.contact'); }
+    public function portfolioShow(\App\Models\PortfolioProject $project)
+    {
+        abort_unless($project->is_public, 404);
+        return view('vant.portfolio_show', compact('project'));
+    }
+
+
 
 public function redirectQr($slug)
 {

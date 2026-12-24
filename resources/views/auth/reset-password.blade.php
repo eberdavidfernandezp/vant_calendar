@@ -1,39 +1,11 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
-
-        <!-- Password Reset Token -->
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
-    </form>
+  <a href="{{ route('login') }}" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6E6E73] hover:text-[#1C1C1E] mb-5">← Volver al login</a>
+  <form method="POST" action="{{ route('password.store') }}" class="space-y-4">
+    @csrf
+    <input type="hidden" name="token" value="{{ $request->route('token') }}">
+    @foreach (['email' => ['Correo electrónico', 'email'], 'password' => ['Nueva contraseña', 'password'], 'password_confirmation' => ['Confirmar contraseña', 'password']] as $campo => [$texto, $tipo])
+      <div><label for="{{ $campo }}" class="block text-[11px] font-mono uppercase tracking-wider text-[#6E6E73] mb-1.5">{{ $texto }}</label><input id="{{ $campo }}" name="{{ $campo }}" type="{{ $tipo }}" value="{{ $campo === 'email' ? old('email', $request->email) : '' }}" required class="w-full bg-[#F0F1F2]/60 border border-[#BFC0C0] rounded-lg px-4 py-3 text-sm focus:bg-white focus:border-[#5A738E] focus:outline-none">@error($campo)<p class="text-xs text-red-600 mt-1">{{ $message }}</p>@enderror</div>
+    @endforeach
+    <button class="w-full bg-[#1C1C1E] hover:bg-[#5A738E] text-[#F0F1F2] font-bold uppercase tracking-widest text-xs py-3.5 rounded-lg">Restablecer contraseña</button>
+  </form>
 </x-guest-layout>

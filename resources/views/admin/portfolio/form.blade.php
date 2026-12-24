@@ -1,30 +1,49 @@
 @extends('layouts.app')
 @section('title', 'Proyecto del Portfolio')
 @section('content')
-@php $c = 'w-full rounded-lg border border-[#BFC0C0] bg-white text-gray-900 px-3 py-2'; @endphp
-<form method="POST" enctype="multipart/form-data" action="{{ $project->exists ? route('admin.portfolio.update', $project) : route('admin.portfolio.store') }}" class="max-w-2xl mx-auto p-4 space-y-3 text-gray-900 dark:text-[#F0F1F2]">
+@php
+  $c = 'w-full rounded-lg border border-[#BFC0C0]/50 bg-white text-[#1C1C1E] px-3 py-2 focus:border-[#5A738E] focus:outline-none';
+  $l = 'block text-[11px] font-mono uppercase tracking-wider mb-1';
+  $box = 'border border-[#BFC0C0]/50 rounded-xl p-4 space-y-3';
+  $posts = old('instagram_posts', $project->instagram_posts ?? []);
+@endphp
+<form method="POST" enctype="multipart/form-data" action="{{ $project->exists ? route('admin.portfolio.update', $project) : route('admin.portfolio.store') }}" class="max-w-2xl mx-auto space-y-4">
   @csrf
   @if ($project->exists) @method('PUT') @endif
   <a href="{{ route('admin.portfolio.index') }}" class="underline">← Volver</a>
   @if ($errors->any())<ul class="text-red-500 text-sm">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>@endif
-  @foreach (['client_name' => 'Cliente / Marca', 'industry' => 'Industria', 'plan_used' => 'Plan aplicado', 'timeframe' => 'Periodo', 'before_label' => 'Antes', 'after_label' => 'Después / Actual', 'live_url' => 'Enlace en vivo', 'sort_order' => 'Orden'] as $n => $l)
-    <label class="block text-sm">{{ $l }}<input name="{{ $n }}" value="{{ old($n, $project->$n) }}" class="{{ $c }}"></label>
-  @endforeach
-  @foreach (['category' => ['web' => 'Web', 'visual' => 'Visual', 'identidad' => 'Identidad'], 'status' => ['in_progress' => 'En curso', 'completed' => 'Finalizado']] as $n => $ops)
-    <label class="block text-sm">{{ $n === 'category' ? 'Categoría' : 'Estado' }}<select name="{{ $n }}" class="{{ $c }}">@foreach ($ops as $v => $t)<option value="{{ $v }}" @selected(old($n, $project->$n) === $v)>{{ $t }}</option>@endforeach</select></label>
-  @endforeach
-  @foreach (['challenge' => 'El reto', 'solution' => 'La solución', 'client_quote' => 'Testimonio autorizado (opcional)'] as $n => $l)
-    <label class="block text-sm">{{ $l }}<textarea name="{{ $n }}" rows="3" class="{{ $c }}">{{ old($n, $project->$n) }}</textarea></label>
-  @endforeach
-  @for ($i = 0; $i < 3; $i++)
-    <div class="grid grid-cols-2 gap-2">
-      <input name="metrics[{{ $i }}][label]" placeholder="Métrica {{ $i + 1 }}" value="{{ old("metrics.$i.label", $project->metrics_json[$i]['label'] ?? '') }}" class="{{ $c }}">
-      <input name="metrics[{{ $i }}][value]" placeholder="Valor" value="{{ old("metrics.$i.value", $project->metrics_json[$i]['value'] ?? '') }}" class="{{ $c }}">
-    </div>
-  @endfor
-  <label class="block text-sm">Imagen (JPG, PNG o WEBP, máx. 4 MB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="block" onchange="const i = document.getElementById('preview'); if (this.files[0]) { i.src = URL.createObjectURL(this.files[0]); i.hidden = false; }"></label>
-  <img id="preview" alt="Vista previa" src="{{ $project->imageUrl() }}" class="max-h-48 rounded-lg" @if (!$project->imageUrl()) hidden @endif>
-  <label class="flex gap-2 text-sm"><input type="checkbox" name="is_public" value="1" @checked(old('is_public', $project->is_public))> Publicar (confirmo que los datos son reales y tengo autorización del cliente)</label>
-  <button class="bg-[#5A738E] text-white rounded-lg px-5 py-3 font-bold">Guardar</button>
+  <section class="{{ $box }}">
+    <h2 class="font-bold">1. Vista Miniatura (página principal del portfolio)</h2>
+    <div><label class="{{ $l }}" for="client_name">Cliente / Marca</label><input id="client_name" name="client_name" required maxlength="100" value="{{ old('client_name', $project->client_name) }}" class="{{ $c }}"></div>
+    <div><label class="{{ $l }}" for="category">Categoría</label><select id="category" name="category" class="{{ $c }}">@foreach (\App\Models\PortfolioProject::CATEGORIES as $v => $t)<option value="{{ $v }}" @selected(old('category', $project->category) === $v)>{{ $t }}</option>@endforeach</select></div>
+    <div><label class="{{ $l }}" for="status">Estado</label><select id="status" name="status" class="{{ $c }}"><option value="in_progress">En curso</option><option value="completed" @selected(old('status', $project->status) === 'completed')>Completado</option></select></div>
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_public" value="1" role="switch" class="accent-[#5A738E]" @checked(old('is_public', $project->is_public))> Público (confirmo que los datos son reales y tengo autorización)</label>
+    <div><label class="{{ $l }}" for="short_result">Resultado destacado</label><input id="short_result" name="short_result" required maxlength="140" placeholder="Ecosistema web + captación por WhatsApp" value="{{ old('short_result', $project->short_result) }}" class="{{ $c }}"></div>
+    <div><label class="{{ $l }}" for="image">Portada (JPG, PNG o WEBP, máx. 4 MB)</label>
+      <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp" onchange="const i = document.getElementById('preview'); if (this.files[0]) { i.src = URL.createObjectURL(this.files[0]); i.hidden = false; }">
+      <img id="preview" alt="Vista previa" src="{{ $project->imageUrl() }}" class="max-h-40 rounded-lg mt-2" @if (!$project->imageUrl()) hidden @endif></div>
+  </section>
+  <section class="{{ $box }}">
+    <h2 class="font-bold">2. Página de Detalle (caso de éxito)</h2>
+    @foreach (['before_label' => 'Antes (problema o punto de partida)', 'after_label' => 'Después / Actual (resultado real)', 'plan_used' => 'Plan aplicado', 'live_url' => 'Enlace en vivo (opcional)'] as $n => $texto)
+      <div><label class="{{ $l }}" for="{{ $n }}">{{ $texto }}</label><input id="{{ $n }}" name="{{ $n }}" value="{{ old($n, $project->$n) }}" class="{{ $c }}" @required($n === 'plan_used')></div>
+    @endforeach
+    <p class="{{ $l }}">Galería de evidencia real — Instagram · <span id="count"></span> / 5 posts</p>
+    @for ($i = 0; $i < 5; $i++)
+      <div class="flex gap-2 items-center">
+        <input name="instagram_posts[]" type="url" aria-label="Post {{ $i + 1 }}" placeholder="https://www.instagram.com/p/..." value="{{ $posts[$i] ?? '' }}" class="{{ $c }}" data-post>
+        <a target="_blank" rel="noopener" class="underline text-sm" hidden>Abrir</a>
+      </div>
+    @endfor
+  </section>
+  <button class="sticky bottom-3 w-full bg-[#1C1C1E] hover:bg-[#5A738E] text-[#F0F1F2] border border-[#6E6E73] rounded-lg py-3 font-bold">Guardar cambios</button>
 </form>
+<script>
+  const posts = [...document.querySelectorAll('[data-post]')];
+  const refresh = () => {
+    posts.forEach(i => { const a = i.nextElementSibling, ok = /^https:\/\/(www\.)?instagram\.com\/(p|reel)\//.test(i.value); a.hidden = !ok; if (ok) a.href = i.value; });
+    document.getElementById('count').textContent = posts.filter(i => i.value.trim()).length;
+  };
+  posts.forEach(i => i.addEventListener('input', refresh)); refresh();
+</script>
 @endsection
