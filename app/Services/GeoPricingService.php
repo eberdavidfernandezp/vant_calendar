@@ -3,6 +3,11 @@ namespace App\Services;
 use Illuminate\Support\Facades\{Cache, Http};
 class GeoPricingService {
     public function country(): string {
+        $code = $this->isoCode();
+        return isset(config('pricing.regions')[$code]) ? $code : 'INTL';
+    }
+    /** ISO-2 detectado, aunque el país no tenga región de precios propia (ej. PA, ES). */
+    public function isoCode(): string {
         $code = request()->header('CF-IPCountry');
         if (!$code || in_array($code, ['XX', 'T1'])) {
             $ip = request()->ip();
@@ -10,7 +15,7 @@ class GeoPricingService {
             // Localhost y redes privadas: región global en USD, configurable.
             $code = $publica ? ($this->fromIp($ip) ?? 'VE') : config('pricing.default_country');
         }
-        return isset(config('pricing.regions')[$code]) ? $code : 'INTL';
+        return $code;
     }
     private function fromIp(string $ip): ?string {
         return $this->remember("geo:$ip", 86400, fn () => Http::timeout(2)->get("http://ip-api.com/json/$ip", ['fields' => 'status,countryCode'])->throw()->json('countryCode'));

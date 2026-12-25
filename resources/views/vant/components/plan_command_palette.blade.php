@@ -1,6 +1,8 @@
 @inject('geo', 'App\Services\GeoPricingService')
 @php
-$paises = [['VE','🇻🇪','+58','412 000 0000',10],['UY','🇺🇾','+598','99 123 456',9],['CO','🇨🇴','+57','300 123 4567',10],['AR','🇦🇷','+54','11 1234 5678',11],['CL','🇨🇱','+56','9 1234 5678',9],['PE','🇵🇪','+51','912 345 678',9],['EC','🇪🇨','+593','99 123 4567',9],['MX','🇲🇽','+52','55 1234 5678',10],['PA','🇵🇦','+507','6123 4567',8],['US','🇺🇸','+1','305 123 4567',10],['ES','🇪🇸','+34','612 345 678',9]];
+$paises = config('countries');
+$detectedCountry = $geo->isoCode();
+if (!isset($paises[$detectedCountry])) $detectedCountry = 'INTL';
 $c = 'w-full bg-[#2C2C2E] border border-[#6E6E73]/40 rounded p-2 text-[#F0F1F2]';
 @endphp
 <div id="planModal" style="display:none" class="fixed inset-0 z-[100] items-center justify-center bg-black/75 backdrop-blur-sm p-4">
@@ -17,18 +19,19 @@ $c = 'w-full bg-[#2C2C2E] border border-[#6E6E73]/40 rounded p-2 text-[#F0F1F2]'
   <div><input class="{{ $c }}" name="email" type="email" placeholder="correo@ejemplo.com" maxlength="120"></div>
   <div>
     <div class="flex gap-2">
-      <select name="country_code" class="{{ $c }} !w-36 shrink-0">
-        @foreach ($paises as [$iso, $bandera, $codigo, $ejemplo, $max])
-          <option value="{{ $codigo }}" data-ph="{{ $ejemplo }}" data-max="{{ $max }}">{{ $bandera }} {{ $iso }} {{ $codigo }}</option>
+      <select name="phone_dial_code" aria-label="Código de país" class="{{ $c }} !w-36 shrink-0">
+        @foreach ($paises as $iso => $pais)
+          <option value="{{ $pais['dial'] }}" data-iso="{{ $iso }}" data-ph="{{ $pais['ph'] }}" data-max="{{ $pais['max'] }}" data-tax="{{ $pais['tax'] }}" data-tax-ph="{{ $pais['taxPh'] }}" @selected($iso === $detectedCountry)>{{ $pais['flag'] }} {{ $iso }} {{ $pais['dial'] }}</option>
         @endforeach
       </select>
+      <input type="hidden" name="country_code">
       <input class="{{ $c }} flex-1 min-w-0" name="phone_number" type="tel" inputmode="numeric">
     </div>
   </div>
   <div id="companyFields" style="display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s">
     <fieldset disabled class="space-y-3 overflow-hidden min-h-0">
       <div><input class="{{ $c }}" name="company_name" placeholder="Empresa / marca" maxlength="100"></div>
-      <div><input class="{{ $c }}" name="company_tax_id" placeholder="RIF (opcional)" maxlength="25"></div>
+      <div><label for="taxId" id="taxLabel" class="block mb-1"></label><input id="taxId" class="{{ $c }}" name="tax_id" maxlength="60"><input type="hidden" name="tax_id_type"></div>
     </fieldset>
   </div>
   <div><textarea class="{{ $c }}" name="project_goal" rows="3" maxlength="400" placeholder="¿Qué deseas lograr? (mínimo 15 caracteres)"></textarea><small id="goalCount">0/400</small></div>
@@ -61,13 +64,15 @@ $c = 'w-full bg-[#2C2C2E] border border-[#6E6E73]/40 rounded p-2 text-[#F0F1F2]'
       $('companyFields').firstElementChild.disabled = v !== 'empresa';
     };
     const country = () => {
-      const o = el('country_code').selectedOptions[0];
+      const o = el('phone_dial_code').selectedOptions[0];
       el('phone_number').placeholder = o.dataset.ph; el('phone_number').maxLength = +o.dataset.max + 1;
+      el('country_code').value = o.dataset.iso; el('tax_id_type').value = o.dataset.tax;
+      $('taxLabel').textContent = o.dataset.tax; el('tax_id').placeholder = o.dataset.taxPh;
     };
     const clear = () => { msg.textContent = ''; f.querySelectorAll('.err').forEach(e => e.remove()); };
     const open = plan => { clear(); el('plan_selected').value = plan; show(m, true); };
     f.querySelectorAll('[data-type]').forEach(b => b.onclick = () => type(b.dataset.type));
-    el('country_code').onchange = country; country();
+    el('phone_dial_code').onchange = country; country();
     el('phone_number').oninput = e => e.target.value = e.target.value.replace(/\D/g, '');
     el('project_goal').oninput = e => $('goalCount').textContent = e.target.value.length + '/400';
     f.querySelector('[data-close]').onclick = () => show(m, false);

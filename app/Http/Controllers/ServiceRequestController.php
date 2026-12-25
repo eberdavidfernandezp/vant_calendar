@@ -14,20 +14,29 @@ class ServiceRequestController extends Controller {
 
     public function create(Request $request, bool $paraCobro = false): ServiceRequest {
         $geo = app(\App\Services\GeoPricingService::class);
+        // Compatibilidad con formularios que todavía envían 'rif' o 'company_tax_id'.
+        if (!$request->filled('tax_id')) $request->merge(['tax_id' => $request->input('rif', $request->input('company_tax_id'))]);
+        $paises = config('countries');
         $data = $request->validate([
             'payment_method' => ['required', \Illuminate\Validation\Rule::in(array_keys($geo->methods()))],
             'client_type' => 'required|in:persona,empresa',
             'plan_selected' => 'required|in:START,PRO,PREMIUM',
             'full_name' => 'required|string|min:3|max:80',
             'email' => 'required|email|max:120',
-            'country_code' => 'required|in:+58,+598,+57,+54,+56,+51,+593,+52,+507,+1,+34',
+            'country_code' => 'nullable|string|max:5',
+            'phone_dial_code' => ['required', \Illuminate\Validation\Rule::in(array_column($paises, 'dial'))],
             'phone_number' => ['required', 'regex:/^[0-9 ]{7,16}$/'],
             'company_name' => 'exclude_unless:client_type,empresa|required|string|min:2|max:100',
-            'company_tax_id' => 'exclude_unless:client_type,empresa|nullable|string|max:25',
+            'tax_id_type' => ['exclude_unless:client_type,empresa', 'nullable', \Illuminate\Validation\Rule::in(array_column($paises, 'tax'))],
+            'tax_id' => 'exclude_unless:client_type,empresa|nullable|string|max:60',
             'project_goal' => 'required|string|min:15|max:400',
         ]);
-        $data['phone'] = $data['country_code'].' '.ltrim(str_replace(' ', '', $data['phone_number']), '0');
-        unset($data['country_code'], $data['phone_number']);
+        $data['phone'] = $data['phone_dial_code'].' '.ltrim(str_replace(' ', '', $data['phone_number']), '0');
+        if ($data['client_type'] === 'empresa') {
+            $data['company_tax_id'] = $data['tax_id'] ?? null;
+            $data['tax_id_type'] ??= $paises[$data['country_code'] ?? '']['tax'] ?? $paises['INTL']['tax'];
+        }
+        unset($data['country_code'], $data['phone_dial_code'], $data['phone_number'], $data['tax_id']);
         $data['plan_price_usd'] = config("vant_plans.{$data['plan_selected']}.current_usd");
 
         $metodo = $data['payment_method'];
