@@ -6,7 +6,7 @@
   <div class="flex justify-between items-center"><a href="{{ route('vant.home') }}" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#6E6E73] hover:text-[#1C1C1E]">← Volver</a><span class="font-black text-xl">VANT</span></div>
   <h1 class="text-3xl font-black">Contacto</h1>
   @foreach ([
-    ['https://instagram.com/vantvzla', 'Instagram', '@vant.vzla', 'M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm5 5a4 4 0 100 8 4 4 0 000-8zm5-1h.01'],
+    ['https://instagram.com/vantvzla', 'Instagram', '@vantvzla', 'M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm5 5a4 4 0 100 8 4 4 0 000-8zm5-1h.01'],
     ['https://wa.me/584120770039', 'WhatsApp', '+58 412 077 0039', 'M3 21l1.5-5A8.5 8.5 0 1112 20.5a9 9 0 01-4-1L3 21z'],
     ['mailto:eberdfp@gmail.com', 'Correo', 'eberdfp@gmail.com', 'M3 6h18v12H3V6zm0 0l9 7 9-7'],
   ] as [$url, $canal, $dato, $icono])
