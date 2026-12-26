@@ -235,6 +235,11 @@
                                                 @endif
                                             </button>
                                         </form>
+                                        @if($record->ig_media_id)
+                                            <span class="block mt-1 text-[10px] text-[#BFC0C0]" title="Publicado automáticamente en Instagram">✓ Instagram</span>
+                                        @elseif($record->ig_publish_status === 'failed')
+                                            <span class="block mt-1 text-[10px] text-red-400 cursor-help" tabindex="0" title="{{ $record->ig_error_message }}">⚠ Error Instagram</span>
+                                        @endif
                                     </td>
 
                                     <!-- Acciones (Menú de tres puntos) -->

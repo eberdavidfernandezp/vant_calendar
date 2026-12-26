@@ -12,6 +12,7 @@ use App\Models\CopyRecord;
 use App\Models\Cta;
 use App\Models\ContentType;
 use App\Models\Mockup;
+use App\Services\InstagramPublisherService;
 
 class CalendarController extends Controller
 {
@@ -245,6 +246,10 @@ class CalendarController extends Controller
             $calendar->mockup->save();
         }
 
+        // Al corregir una entrada fallida vuelve a entrar en la cola del cron.
+        Calendar::whereKey($calendar->getKey())->where('ig_publish_status', 'failed')
+            ->update(['ig_publish_status' => 'none', 'ig_error_message' => null]);
+
         if ($request->has('status')) {
             $calendar->status = $request->status;
             $calendar->save();
@@ -323,6 +328,22 @@ class CalendarController extends Controller
         $calendar->save();
 
         return redirect()->back()->with('success', '¡Estado actualizado correctamente!');
+    }
+
+    public function publishToInstagram($id, InstagramPublisherService $instagram)
+    {
+        $calendar = Calendar::where('user_id', auth()->id())
+            ->with(['date', 'socialMedia', 'mediaResource', 'copyRecord', 'cta', 'mockup'])
+            ->whereHas('socialMedia', fn ($q) => $q->where('instagram', 'Instagram'))
+            ->where('status', '!=', 'publicado')
+            ->findOrFail($id);
+
+        $error = $instagram->publish($calendar);
+
+        return redirect()->back()->with(
+            $error ? 'error' : 'success',
+            $error ? "Instagram: {$error}" : '¡Publicado en Instagram!'
+        );
     }
 
     public function board(Request $request)

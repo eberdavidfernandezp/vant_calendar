@@ -9,6 +9,7 @@ class Calendar extends Model
     protected $table = 'calendar';
     protected $primaryKey = 'id_calendar';
     public $timestamps = false;
+    protected $casts = ['published_at' => 'datetime'];
 
     // Relaciones con las tablas foráneas
     public function date()

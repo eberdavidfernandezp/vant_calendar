@@ -53,6 +53,12 @@
             </div>
         </div>
 
+        @foreach(['success' => 'border-green-800 bg-green-950 text-green-300', 'error' => 'border-red-800 bg-red-950 text-red-300'] as $key => $classes)
+            @if(session($key))
+                <div role="alert" class="border {{ $classes }} px-4 py-3 rounded mb-6 text-sm">{{ session($key) }}</div>
+            @endif
+        @endforeach
+
         <!-- Tarjeta Principal de Información -->
         <div class="bg-[#1C1C1E] rounded-lg shadow-xl p-6 border border-[#6E6E73] space-y-6">
             
@@ -80,6 +86,39 @@
                     </form>
                 </div>
             </div>
+
+            @if($calendar->socialMedia?->instagram)
+                @php
+                    [$igLabel, $igClasses] = match ($calendar->ig_publish_status) {
+                        'processing' => ['Publicando', 'bg-[#5A738E]/30 text-[#F0F1F2] border-[#5A738E]'],
+                        'published' => ['Publicado', 'bg-green-950 text-green-300 border-green-800'],
+                        'failed' => ['Error', 'bg-red-950 text-red-300 border-red-800'],
+                        default => $calendar->status === 'publicado'
+                            ? ['Publicado manualmente', 'bg-[#2C2C2E] text-[#BFC0C0] border-[#6E6E73]']
+                            : ['Programado', 'bg-[#2C2C2E] text-[#F0F1F2] border-[#6E6E73]'],
+                    };
+                @endphp
+                <div class="flex flex-wrap justify-between items-center gap-3 bg-[#2C2C2E] p-4 rounded border border-[#6E6E73]">
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Instagram</span>
+                        <span class="inline-block mt-1 border py-1 px-3 rounded-full text-xs font-semibold {{ $igClasses }}">{{ $igLabel }}</span>
+                        @if($calendar->ig_error_message)
+                            <span class="block mt-2 text-xs text-red-300">{{ $calendar->ig_error_message }}</span>
+                        @endif
+                    </div>
+                    @can('manage-portfolio')
+                        @if(!$calendar->ig_media_id && $calendar->status !== 'publicado' && $calendar->ig_publish_status !== 'processing')
+                            <form action="{{ route('calendar.publishInstagram', $calendar->id_calendar) }}" method="POST"
+                                  onsubmit="if (!confirm('¿Publicar ahora en la cuenta de Instagram?')) return false; this.querySelector('button').disabled = true;">
+                                @csrf
+                                <button type="submit" class="bg-[#5A738E] hover:bg-[#5A738E]/80 disabled:opacity-50 text-[#F0F1F2] px-4 py-2 rounded text-sm font-semibold transition shadow">
+                                    Publicar en Instagram ahora
+                                </button>
+                            </form>
+                        @endif
+                    @endcan
+                </div>
+            @endif
 
             <!-- Fila 1: Fecha, Hora y Red Social -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-[#6E6E73]/40 pb-4">

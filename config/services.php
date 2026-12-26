@@ -19,6 +19,15 @@ return [
     |
     */
 
+    'instagram' => [
+        'graph_version' => env('INSTAGRAM_GRAPH_VERSION', 'v21.0'),
+        'ig_user_id' => env('INSTAGRAM_IG_USER_ID'),
+        'access_token' => env('INSTAGRAM_ACCESS_TOKEN'),
+        'auto_publish' => env('INSTAGRAM_AUTO_PUBLISH_ENABLED', false),
+        // Zona horaria de las fechas cargadas en el calendario (app.timezone es UTC).
+        'timezone' => env('INSTAGRAM_TIMEZONE', 'America/Caracas'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

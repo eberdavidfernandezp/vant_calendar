@@ -72,6 +72,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Alternar Estado (Publicado / En Proceso)
     Route::patch('/calendar/{id}/toggle-status', [CalendarController::class, 'toggleStatus'])->name('calendar.toggleStatus');
 
+    // Publicación inmediata en Instagram (solo admins: es la cuenta oficial)
+    Route::post('/calendar/{id}/publish-instagram', [CalendarController::class, 'publishToInstagram'])
+        ->middleware('can:manage-portfolio')->name('calendar.publishInstagram');
+
     // Perfil de Usuario (Autenticación Breeze)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
