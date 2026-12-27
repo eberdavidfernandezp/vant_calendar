@@ -92,13 +92,7 @@
             </div>
         </div>
 
-        <!-- Mensajes de éxito -->
-        @if(session('success'))
-            <div class="bg-[#5A738E]/20 border border-[#5A738E] text-[#1C1C1E] px-4 py-3 rounded mb-6 text-sm flex justify-between items-center">
-                <span>{{ session('success') }}</span>
-                <button onclick="this.parentElement.remove();" class="text-[#1C1C1E] hover:text-[#BFC0C0] font-bold">&times;</button>
-            </div>
-        @endif
+        @include('calendar.components.flash')
 
         <!-- Tabla de Contenidos Optimizada -->
         <div class="bg-[#1C1C1E] rounded-lg shadow-xl p-4 md:p-6 border border-[#6E6E73]">
@@ -235,10 +229,12 @@
                                                 @endif
                                             </button>
                                         </form>
-                                        @if($record->ig_media_id)
-                                            <span class="block mt-1 text-[10px] text-[#BFC0C0]" title="Publicado automáticamente en Instagram">✓ Instagram</span>
+                                        @if($record->ig_publish_status === 'published')
+                                            <span class="block w-fit mt-1 border rounded px-1.5 py-0.5 text-[10px] bg-emerald-950/80 border-emerald-500/60 text-emerald-200" title="Publicado automáticamente en Instagram">✓ Instagram</span>
+                                        @elseif($record->ig_publish_status === 'processing')
+                                            <span class="block w-fit mt-1 border rounded px-1.5 py-0.5 text-[10px] bg-amber-950/80 border-amber-500/60 text-amber-200">Publicando en Instagram…</span>
                                         @elseif($record->ig_publish_status === 'failed')
-                                            <span class="block mt-1 text-[10px] text-red-400 cursor-help" tabindex="0" title="{{ $record->ig_error_message }}">⚠ Error Instagram</span>
+                                            <span class="block w-fit mt-1 border rounded px-1.5 py-0.5 text-[10px] bg-red-950/80 border-red-500/60 text-red-200 cursor-help" tabindex="0" title="{{ $record->ig_error_message }}">⚠ Error Instagram</span>
                                         @endif
                                     </td>
 

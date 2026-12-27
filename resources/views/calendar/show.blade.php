@@ -53,11 +53,7 @@
             </div>
         </div>
 
-        @foreach(['success' => 'border-green-800 bg-green-950 text-green-300', 'error' => 'border-red-800 bg-red-950 text-red-300'] as $key => $classes)
-            @if(session($key))
-                <div role="alert" class="border {{ $classes }} px-4 py-3 rounded mb-6 text-sm">{{ session($key) }}</div>
-            @endif
-        @endforeach
+        @include('calendar.components.flash')
 
         <!-- Tarjeta Principal de Información -->
         <div class="bg-[#1C1C1E] rounded-lg shadow-xl p-6 border border-[#6E6E73] space-y-6">
@@ -90,9 +86,9 @@
             @if($calendar->socialMedia?->instagram)
                 @php
                     [$igLabel, $igClasses] = match ($calendar->ig_publish_status) {
-                        'processing' => ['Publicando', 'bg-[#5A738E]/30 text-[#F0F1F2] border-[#5A738E]'],
-                        'published' => ['Publicado', 'bg-green-950 text-green-300 border-green-800'],
-                        'failed' => ['Error', 'bg-red-950 text-red-300 border-red-800'],
+                        'processing' => ['Publicando', 'bg-amber-950/80 text-amber-200 border-amber-500/60'],
+                        'published' => ['Publicado', 'bg-emerald-950/80 text-emerald-200 border-emerald-500/60'],
+                        'failed' => ['Error', 'bg-red-950/80 text-red-200 border-red-500/60'],
                         default => $calendar->status === 'publicado'
                             ? ['Publicado manualmente', 'bg-[#2C2C2E] text-[#BFC0C0] border-[#6E6E73]']
                             : ['Programado', 'bg-[#2C2C2E] text-[#F0F1F2] border-[#6E6E73]'],
@@ -103,7 +99,7 @@
                         <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Instagram</span>
                         <span class="inline-block mt-1 border py-1 px-3 rounded-full text-xs font-semibold {{ $igClasses }}">{{ $igLabel }}</span>
                         @if($calendar->ig_error_message)
-                            <span class="block mt-2 text-xs text-red-300">{{ $calendar->ig_error_message }}</span>
+                            <span class="block mt-2 text-xs border rounded px-2 py-1 bg-red-950/80 border-red-500/60 text-red-200">{{ $calendar->ig_error_message }}</span>
                         @endif
                     </div>
                     @can('manage-portfolio')

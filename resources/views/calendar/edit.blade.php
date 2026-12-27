@@ -4,6 +4,8 @@
 
 @section('content')
     <div class="max-w-3xl mx-auto">
+        @include('calendar.components.flash')
+
         <!-- Encabezado y Menú Desplegable con Hover (Tres Puntos) -->
         <div class="flex justify-between items-center mb-6 bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-xl">
             <div>
@@ -106,7 +108,7 @@
                         $mr = $calendar->mediaResource;
                         $currentResource = $mr ? ($mr->reel ? 'Reel' : ($mr->carrusel ? 'Carrusel' : ($mr->static_post ? 'Post Estático' : 'Storie'))) : '';
                     @endphp
-                    <select name="recurso" required class="w-full bg-[#1C1C1E] border border-[#6E6E73] rounded p-2.5 text-[#F0F1F2] focus:border-[#5A738E] focus:outline-none">
+                    <select id="recursoSelect" name="recurso" required class="w-full bg-[#1C1C1E] border border-[#6E6E73] rounded p-2.5 text-[#F0F1F2] focus:border-[#5A738E] focus:outline-none">
                         <option value="Reel" {{ $currentResource == 'Reel' ? 'selected' : '' }}>Reel</option>
                         <option value="Carrusel" {{ $currentResource == 'Carrusel' ? 'selected' : '' }}>Carrusel</option>
                         <option value="Post Estático" {{ $currentResource == 'Post Estático' ? 'selected' : '' }}>Post Estático</option>
@@ -134,10 +136,7 @@
             </div>
 
             <!-- Mockup Opcional -->
-            <div>
-                <label class="block text-sm font-medium text-[#BFC0C0] mb-1">Mockup / Archivo Visual <span class="text-[#6E6E73] text-xs">(Dejar en blanco para conservar el actual)</span></label>
-                <input type="file" name="mockup" accept=".mov,.mp4,.jpeg,.jpg,.png" class="w-full bg-[#1C1C1E] border border-[#6E6E73] rounded p-2 text-[#F0F1F2] focus:border-[#5A738E] focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#5A738E] file:text-[#F0F1F2] hover:file:bg-[#5A738E]/80 cursor-pointer">
-            </div>
+            @include('calendar.components.media_input', ['hint' => 'Dejar en blanco para conservar el actual'])
 
             <button type="submit" class="w-full bg-[#5A738E] hover:bg-[#5A738E]/80 text-[#F0F1F2] font-bold py-3 px-4 rounded transition duration-200 shadow">
                 Actualizar Registro

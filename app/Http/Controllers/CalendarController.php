@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use App\Models\Calendar;
 use App\Models\DateModel;
 use App\Models\SocialMedia;
@@ -81,7 +82,9 @@ class CalendarController extends Controller
             'feed' => 'required',
             'cta' => 'required',
             'copy' => 'required',
-            'mockup' => 'nullable|file|mimes:mov,mp4,jpeg,jpg,png|max:51200',
+            'mockup' => 'nullable|file|mimes:mov,mp4,jpeg,jpg,png|max:102400',
+            'mockup_files' => 'nullable|array|min:2|max:10',
+            'mockup_files.*' => 'file|mimes:mov,mp4,jpeg,jpg,png|max:102400',
         ]);
 
         $dateParts = explode('-', $request->fecha);
@@ -126,15 +129,12 @@ class CalendarController extends Controller
         $contentType->save();
 
         $mockupModel = new Mockup();
-        if ($request->hasFile('mockup')) {
-            $file = $request->file('mockup');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/mockups'), $filename);
-            $mockupModel->mockup = 'uploads/mockups/' . $filename;
-        } else {
-            $mockupModel->mockup = '';
-        }
+        $mockupModel->mockup = $request->hasFile('mockup') ? $this->storeMedia($request->file('mockup')) : '';
         $mockupModel->save();
+
+        if ($request->recurso == 'Carrusel' && $request->hasFile('mockup_files')) {
+            $this->storeCarousel($mockupModel, $request->file('mockup_files'));
+        }
 
         $calendar = new Calendar();
         $calendar->user_id = auth()->id(); // <--- Asignar al usuario autenticado actual
@@ -180,7 +180,9 @@ class CalendarController extends Controller
             'feed' => 'required',
             'cta' => 'required',
             'copy' => 'required',
-            'mockup' => 'nullable|file|mimes:mov,mp4,jpeg,jpg,png|max:51200',
+            'mockup' => 'nullable|file|mimes:mov,mp4,jpeg,jpg,png|max:102400',
+            'mockup_files' => 'nullable|array|min:2|max:10',
+            'mockup_files.*' => 'file|mimes:mov,mp4,jpeg,jpg,png|max:102400',
         ]);
 
         // Asegurar que pertenezca al usuario actual
@@ -234,21 +236,20 @@ class CalendarController extends Controller
             $calendar->contentType->save();
         }
 
-        if ($request->hasFile('mockup') && $calendar->mockup) {
-            if (!empty($calendar->mockup->mockup) && file_exists(public_path($calendar->mockup->mockup))) {
-                @unlink(public_path($calendar->mockup->mockup));
+        if ($calendar->mockup) {
+            if ($request->recurso == 'Carrusel' && $request->hasFile('mockup_files')) {
+                $this->deleteMedia($calendar->mockup);
+                $this->storeCarousel($calendar->mockup, $request->file('mockup_files'));
+            } elseif ($request->hasFile('mockup')) {
+                $this->deleteMedia($calendar->mockup);
+                $calendar->mockup->mockup = $this->storeMedia($request->file('mockup'));
+                $calendar->mockup->save();
             }
-
-            $file = $request->file('mockup');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/mockups'), $filename);
-            $calendar->mockup->mockup = 'uploads/mockups/' . $filename;
-            $calendar->mockup->save();
         }
 
-        // Al corregir una entrada fallida vuelve a entrar en la cola del cron.
-        Calendar::whereKey($calendar->getKey())->where('ig_publish_status', 'failed')
-            ->update(['ig_publish_status' => 'none', 'ig_error_message' => null]);
+        // Al corregir una entrada fallida o aún en proceso, vuelve a la cola con el contenido nuevo.
+        Calendar::whereKey($calendar->getKey())->whereNull('ig_media_id')->whereIn('ig_publish_status', ['failed', 'processing'])
+            ->update(['ig_publish_status' => 'none', 'ig_container_id' => null, 'ig_error_message' => null]);
 
         if ($request->has('status')) {
             $calendar->status = $request->status;
@@ -272,11 +273,8 @@ class CalendarController extends Controller
             'mockup'
         ])->findOrFail($id);
 
-        if ($calendar->mockup && !empty($calendar->mockup->mockup)) {
-            $filePath = public_path($calendar->mockup->mockup);
-            if (file_exists($filePath)) {
-                @unlink($filePath);
-            }
+        if ($calendar->mockup) {
+            $this->deleteMedia($calendar->mockup);
         }
 
         $dateModel = $calendar->date;
@@ -340,10 +338,45 @@ class CalendarController extends Controller
 
         $error = $instagram->publish($calendar);
 
-        return redirect()->back()->with(
-            $error ? 'error' : 'success',
-            $error ? "Instagram: {$error}" : '¡Publicado en Instagram!'
-        );
+        [$key, $message] = match (true) {
+            (bool) $error => ['error', "Instagram: {$error}"],
+            $calendar->ig_publish_status === 'processing' => ['warning', 'Instagram sigue procesando el archivo. Se publicará solo en los próximos minutos.'],
+            default => ['success', '¡Publicado en Instagram!'],
+        };
+
+        return redirect()->back()->with($key, $message);
+    }
+
+    private function storeMedia(UploadedFile $file): string
+    {
+        $filename = uniqid(time() . '_') . '_' . $file->getClientOriginalName();
+        $file->move(public_path('uploads/mockups'), $filename);
+
+        return 'uploads/mockups/' . $filename;
+    }
+
+    /** Guarda los archivos en orden; el primero queda como portada en mockup.mockup. */
+    private function storeCarousel(Mockup $mockup, array $files): void
+    {
+        foreach (array_values($files) as $order => $file) {
+            $path = $this->storeMedia($file);
+            $mockup->mediaItems()->create(['file_path' => $path, 'sort_order' => $order]);
+
+            if ($order === 0) {
+                $mockup->mockup = $path;
+                $mockup->save();
+            }
+        }
+    }
+
+    private function deleteMedia(Mockup $mockup): void
+    {
+        foreach ($mockup->mediaItems()->pluck('file_path')->push($mockup->mockup)->filter()->unique() as $path) {
+            if (is_file(public_path($path))) {
+                @unlink(public_path($path));
+            }
+        }
+        $mockup->mediaItems()->delete();
     }
 
     public function board(Request $request)

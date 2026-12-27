@@ -3,6 +3,8 @@
 @section('title', 'Calendario - Tablero Apple Style')
 
 @section('content')
+    @include('calendar.components.flash')
+
 <!-- Cabecera Principal y Navegación -->
 <div class="flex flex-col md:flex-row justify-between items-center gap-4 bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-xl mb-6">
     <div>

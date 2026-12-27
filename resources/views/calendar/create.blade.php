@@ -4,6 +4,8 @@
 
 @section('content')
     <div class="max-w-3xl mx-auto">
+        @include('calendar.components.flash')
+
         <!-- Encabezado y Menú Desplegable con Hover (Tres Puntos) -->
         <div class="flex justify-between items-center mb-6 bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-xl">
             <div>
@@ -97,7 +99,7 @@
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-[#BFC0C0] mb-1">Recurso (Formato)</label>
-                    <select name="recurso" required class="w-full bg-[#1C1C1E] border border-[#6E6E73] rounded p-2.5 text-[#F0F1F2] focus:border-[#5A738E] focus:outline-none text-sm">
+                    <select id="recursoSelect" name="recurso" required class="w-full bg-[#1C1C1E] border border-[#6E6E73] rounded p-2.5 text-[#F0F1F2] focus:border-[#5A738E] focus:outline-none text-sm">
                         <option value="Reel">Reel</option>
                         <option value="Carrusel">Carrusel</option>
                         <option value="Post Estático">Post Estático</option>
@@ -125,23 +127,7 @@
             </div>
 
             <!-- Mockup Opcional con Vista Previa -->
-            <div class="space-y-3">
-                <label class="block text-sm font-medium text-[#BFC0C0] mb-1">
-                    Mockup / Archivo Visual <span class="text-[#6E6E73] text-xs">(Opcional: .mov, .mp4, .jpeg, .jpg, .png)</span>
-                </label>
-                <input type="file" id="mockupInput" name="mockup" accept=".mov,.mp4,.jpeg,.jpg,.png" class="w-full bg-[#1C1C1E] border border-[#6E6E73] rounded p-2 text-[#F0F1F2] focus:border-[#5A738E] focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#5A738E] file:text-[#F0F1F2] hover:file:bg-[#5A738E]/80 cursor-pointer text-sm">
-                
-                <!-- Box de vista previa dinámica -->
-                <div id="previewContainer" class="hidden mt-3 p-3 bg-[#1C1C1E] border border-[#6E6E73] rounded-lg flex flex-col items-center justify-center">
-                    <p class="text-xs text-[#BFC0C0] mb-2">Vista previa del archivo seleccionado:</p>
-                    
-                    <!-- Preview Imagen -->
-                    <img id="imagePreview" src="#" alt="Preview Mockup" class="hidden max-h-56 rounded border border-[#6E6E73] object-contain">
-                    
-                    <!-- Preview Video -->
-                    <video id="videoPreview" controls class="hidden max-h-56 w-full rounded border border-[#6E6E73]"></video>
-                </div>
-            </div>
+            @include('calendar.components.media_input', ['hint' => 'Opcional: .mov, .mp4, .jpeg, .jpg, .png'])
 
             <button type="submit" class="w-full bg-[#5A738E] hover:bg-[#5A738E]/80 text-[#F0F1F2] font-bold py-3 px-4 rounded transition duration-200 shadow">
                 Guardar Registro
@@ -149,40 +135,3 @@
         </form>
     </div>
 @endsection
-
-@push('scripts')
-    <script>
-        const mockupInput = document.getElementById('mockupInput');
-        const previewContainer = document.getElementById('previewContainer');
-        const imagePreview = document.getElementById('imagePreview');
-        const videoPreview = document.getElementById('videoPreview');
-
-        mockupInput.addEventListener('change', function(event) {
-            const file = event.target.files[0];
-            
-            if (file) {
-                const fileType = file.type;
-                const fileURL = URL.createObjectURL(file);
-
-                previewContainer.classList.remove('hidden');
-
-                if (fileType.startsWith('image/')) {
-                    imagePreview.src = fileURL;
-                    imagePreview.classList.remove('hidden');
-                    videoPreview.classList.add('hidden');
-                    videoPreview.pause();
-                } else if (fileType.startsWith('video/') || file.name.endsWith('.mov')) {
-                    videoPreview.src = fileURL;
-                    videoPreview.classList.remove('hidden');
-                    imagePreview.classList.add('hidden');
-                } else {
-                    previewContainer.classList.add('hidden');
-                }
-            } else {
-                previewContainer.classList.add('hidden');
-                imagePreview.classList.add('hidden');
-                videoPreview.classList.add('hidden');
-            }
-        });
-    </script>
-@endpush
