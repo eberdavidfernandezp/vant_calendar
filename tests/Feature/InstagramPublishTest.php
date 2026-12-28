@@ -136,7 +136,7 @@ public function test_guarda_error_de_meta_y_solo_admins(): void
     $this->assertSame(['failed', 'Token vencido'], [$entry->fresh()->ig_publish_status, $entry->fresh()->ig_error_message]);
 
     $this->get(route('calendar.show', $entry->id_calendar))->assertOk()->assertSee('Publicar en Instagram ahora')->assertSee('Token vencido');
-    $this->get(route('calendar.index'))->assertOk()->assertSee('Error Instagram');
+    $this->get(route('calendar.index'))->assertOk()->assertSee('Error de Instagram');
 }
 
 public function test_video_lento_queda_en_proceso_y_el_cron_lo_termina_aun_en_dry_run(): void

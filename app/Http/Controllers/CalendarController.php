@@ -453,6 +453,22 @@ class CalendarController extends Controller
             return $item->date->year . '-' . $item->date->month . '-' . $item->date->day;
         });
 
+        // 3. Datos del bento: mockups, redes y actividad reciente
+        $withMockupCount = $records->filter(fn ($item) => ! empty($item->mockup?->mockup))->count();
+        $socialBreakdown = collect(['instagram' => 'IG', 'tiktok' => 'TK', 'x' => 'X', 'linkedin' => 'IN', 'facebook' => 'FB'])
+            ->map(function ($label, $red) use ($records) {
+                $items = $records->filter(fn ($item) => ! empty($item->socialMedia?->$red));
+
+                return [
+                    'label' => $label,
+                    'published' => $items->where('status', 'publicado')->count(),
+                    'in_process' => $items->where('status', 'en_proceso')->count(),
+                    'total' => $items->count(),
+                ];
+            })->values();
+        $socialCounts = $socialBreakdown->pluck('total', 'label');
+        $recentActivities = $records->sortByDesc('id_calendar')->take(6);
+
         // Fechas para navegación del dashboard
         $currentDate = \Carbon\Carbon::createFromDate($year, $month, 1)->locale('es');
         $prevMonth = $currentDate->copy()->subMonth();
@@ -466,6 +482,10 @@ class CalendarController extends Controller
             'inProcessCount',
             'successRate',
             'pendingAlerts',
+            'withMockupCount',
+            'socialCounts',
+            'socialBreakdown',
+            'recentActivities',
             'year',
             'month',
             'monthName',

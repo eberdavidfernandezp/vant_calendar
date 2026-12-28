@@ -1,0 +1,6 @@
+{{-- Las flechas aparecen al pasar el cursor (siempre visibles en táctil). --}}
+<div class="group flex items-center rounded-full border border-[#BFC0C0]/40 dark:border-[#6E6E73]/40 bg-white dark:bg-[#2C2C2E] px-1 py-1">
+    <a href="{{ route($route, ['year' => $prevMonth->year, 'month' => $prevMonth->format('m')]) }}" aria-label="Mes anterior" class="grid h-7 w-7 place-items-center rounded-full [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"><svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
+    <span class="min-w-[7.5rem] text-center text-sm font-medium">{{ $monthName }}</span>
+    <a href="{{ route($route, ['year' => $nextMonth->year, 'month' => $nextMonth->format('m')]) }}" aria-label="Mes siguiente" class="grid h-7 w-7 place-items-center rounded-full [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"><svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a>
+</div>

@@ -1,178 +1,142 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard General - Vant Calendar')
+@section('title', 'Dashboard - Vant Calendar')
+
+@section('topbar')
+    @include('calendar.components.month_nav', ['route' => 'dashboard'])
+@endsection
 
 @section('content')
-    @include('calendar.components.flash')
+@php
+    $card = 'rounded-2xl border border-[#BFC0C0]/40 dark:border-[#6E6E73]/40 bg-white dark:bg-[#2C2C2E] shadow-sm transition-colors duration-300';
+    $muted = 'text-[#6E6E73] dark:text-[#BFC0C0]';
+    $primary = 'rounded-full px-4 py-2 text-sm font-medium transition-opacity hover:opacity-80 bg-[#1C1C1E] text-[#F0F1F2] dark:bg-[#F0F1F2] dark:text-[#1C1C1E]';
+    $secondary = 'rounded-full px-4 py-2 text-sm font-medium border border-[#BFC0C0]/60 dark:border-[#6E6E73]/60 transition-colors hover:border-[#5A738E]';
+    $user = auth()->user()->name ?? 'VANT';
+    $chartMax = max(1, $socialBreakdown->max('published'), $socialBreakdown->max('in_process'));
+@endphp
+<div class="space-y-4">
+            @include('calendar.components.flash')
 
-    <div class="space-y-6">
-        <!-- Cabecera Principal y Navegación -->
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4 bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-xl">
             <div>
-                <h1 class="text-2xl md:text-3xl font-medium tracking-tight text-[#F0F1F2] w-fit border-t-2 border-current pt-2">
-                    Dashboard
-                </h1>
-                <p class="text-xs text-[#BFC0C0] mt-1">Resumen del mes y contenidos por publicar</p>
+                <h1 class="text-3xl font-medium">Buen día, {{ $user }}</h1>
+                <p class="mt-1 text-sm {{ $muted }}">Controla tus publicaciones, monitorea el cumplimiento y gestiona el estado de {{ $monthName }}</p>
             </div>
 
-            <!-- Selector de Mes y Menú Desplegable con Hover (Tres Puntos) -->
-            <div class="flex flex-wrap items-center gap-3">
-                
-                <!-- Selector de Mes con Hover en Flechas -->
-                <div class="group relative flex items-center justify-center bg-[#1C1C1E] border border-[#6E6E73]/60 rounded-lg px-6 py-2 shadow-sm min-w-[180px]">
-                    <a href="{{ route('dashboard', ['year' => $prevMonth->year, 'month' => $prevMonth->format('m')]) }}" 
-                       class="absolute left-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[#F0F1F2] hover:text-[#5A738E] p-1 font-medium text-sm" title="Mes Anterior">
-                        ‹
-                    </a>
-
-                    <span class="text-xs font-semibold text-[#F0F1F2] text-center">
-                        {{ $monthName }}
-                    </span>
-
-                    <a href="{{ route('dashboard', ['year' => $nextMonth->year, 'month' => $nextMonth->format('m')]) }}" 
-                       class="absolute right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[#F0F1F2] hover:text-[#5A738E] p-1 font-medium text-sm" title="Mes Siguiente">
-                        ›
-                    </a>
-                </div>
-
-                <!-- Contenedor con efecto Hover para desplegar de derecha a izquierda (Menú de Opciones con Iconos) -->
-                <div class="group relative flex items-center justify-end">
-                    
-                    <!-- Panel Desplegable con las Opciones (Solo Iconos / Enlaces Visuales) -->
-                    <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[220px] group-hover:opacity-100 transition duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap flex items-center justify-around">
-                        
-                        <!-- Ver Tablero -->
-                        <a href="{{ route('calendar.board') }}" class="p-2 text-[#F0F1F2] hover:text-[#5A738E] hover:bg-[#6E6E73]/20 rounded-md transition flex flex-col items-center gap-1" title="Ver Tablero">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                            </svg>
-                            <span class="text-[9px]">Tablero</span>
-                        </a>
-
-                        <!-- Ver Lista -->
-                        <a href="{{ route('calendar.index') }}" class="p-2 text-[#F0F1F2] hover:text-[#5A738E] hover:bg-[#6E6E73]/20 rounded-md transition flex flex-col items-center gap-1" title="Ver Lista">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                            </svg>
-                            <span class="text-[9px]">Lista</span>
-                        </a>
-
-                        <!-- Registrar Evento -->
-                        <a href="{{ route('calendar.create') }}" class="p-2 text-[#F0F1F2] hover:text-[#5A738E] hover:bg-[#6E6E73]/20 rounded-md transition flex flex-col items-center gap-1" title="Registrar Contenido">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                            </svg>
-                            <span class="text-[9px]">Nuevo</span>
-                        </a>
+            {{-- Fila 1 --}}
+            <div class="grid gap-4 lg:grid-cols-3">
+                <section class="p-5 flex flex-col {{ $card }}">
+                    <h2 class="text-sm {{ $muted }}">Total planificado</h2>
+                    <p class="mt-2 text-5xl font-semibold tabular-nums">{{ $totalPlanned }}</p>
+                    <p class="text-sm {{ $muted }}">publicaciones en {{ $monthName }}</p>
+                    <div class="mt-4 grid grid-cols-2 gap-2 text-center">
+                        <a href="{{ route('calendar.create') }}" class="{{ $primary }}">+ Registrar</a>
+                        <a href="{{ route('calendar.board') }}" class="{{ $secondary }}">Ver tablero</a>
                     </div>
+                    <h3 class="mt-auto pt-5 text-xs {{ $muted }}">Por red social</h3>
+                    <ul class="mt-2 grid grid-cols-5 gap-2 text-center">
+                        @foreach ($socialCounts as $label => $count)
+                            <li class="rounded-xl bg-[#F0F1F2] dark:bg-[#1C1C1E] py-2">
+                                <span class="block text-xs {{ $muted }}">{{ $label }}</span>
+                                <span class="block font-semibold tabular-nums">{{ $count }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
 
-                    <!-- Botón / Icono de los Tres Puntos (Activador Hover) -->
-                    <div class="bg-[#1C1C1E] hover:bg-[#6E6E73]/30 border border-[#6E6E73] text-[#F0F1F2] p-2.5 rounded-full shadow cursor-pointer transition flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#F0F1F2]" viewBox="0 0 20 20" fill="currentColor">
-                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                        </svg>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Sección de KPIs e Insights del Mes -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Total Planificados -->
-            <div class="bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-md flex flex-col justify-between">
-                <span class="text-xs text-[#BFC0C0] font-semibold">Planificados este mes</span>
-                <div class="flex items-baseline justify-between mt-3">
-                    <span class="text-3xl font-semibold tabular-nums text-[#F0F1F2]">{{ $totalPlanned }}</span>
-                </div>
-            </div>
-
-            <!-- Publicados Exitosamente -->
-            <div class="bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-md flex flex-col justify-between">
-                <span class="text-xs text-[#BFC0C0] font-semibold">Publicados</span>
-                <div class="flex items-baseline justify-between mt-3">
-                    <span class="text-3xl font-semibold tabular-nums text-[#F0F1F2]">{{ $publishedCount }}</span>
-                </div>
-            </div>
-
-            <!-- En Proceso / Pendientes -->
-            <div class="bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-md flex flex-col justify-between">
-                <span class="text-xs text-[#BFC0C0] font-semibold">En proceso</span>
-                <div class="flex items-baseline justify-between mt-3">
-                    <span class="text-3xl font-semibold tabular-nums text-[#F0F1F2]">{{ $inProcessCount }}</span>
-                </div>
-            </div>
-
-            <!-- Tasa de Éxito -->
-            <div class="bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-md flex flex-col justify-between">
-                <span class="text-xs text-[#BFC0C0] font-semibold">Cumplimiento</span>
-                <div class="flex items-baseline justify-between mt-3">
-                    <span class="text-3xl font-semibold tabular-nums text-[#F0F1F2]">{{ $successRate }}%</span>
-                    <div class="w-24 bg-[#6E6E73]/30 rounded-full h-2.5 overflow-hidden border border-[#6E6E73]/50">
-                        <div class="bg-[#5A738E] h-2.5 rounded-full" style="width: {{ $successRate }}%"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Panel de Advertencias y Tareas Pendientes -->
-        <div class="bg-[#1C1C1E] rounded-xl shadow-xl p-5 border border-[#6E6E73]">
-            <div class="flex justify-between items-center mb-4 pb-2 border-b border-[#6E6E73]/40">
-                <h2 class="text-lg font-semibold text-[#F0F1F2] flex items-center gap-2">
-                    Contenidos en proceso
-                </h2>
-                <span class="text-xs bg-yellow-950/60 text-yellow-300 border border-yellow-800/60 px-2.5 py-1 rounded-full font-semibold">
-                    {{ $pendingAlerts->count() }} {{ $pendingAlerts->count() === 1 ? 'pendiente' : 'pendientes' }}
-                </span>
-            </div>
-
-            @if($pendingAlerts->count() > 0)
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    @foreach($pendingAlerts as $alert)
-                        @php
-                            $socialName = 'General';
-                            $badgeClass = 'bg-gray-800 text-gray-300';
-                            if ($alert->socialMedia) {
-                                if ($alert->socialMedia->instagram) { $socialName = 'Instagram'; $badgeClass = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
-                                elseif ($alert->socialMedia->tiktok) { $socialName = 'TikTok'; $badgeClass = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
-                                elseif ($alert->socialMedia->x) { $socialName = 'X'; $badgeClass = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
-                                elseif ($alert->socialMedia->linkedin) { $socialName = 'LinkedIn'; $badgeClass = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
-                                elseif ($alert->socialMedia->facebook) { $socialName = 'Facebook'; $badgeClass = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
-                            }
-                        @endphp
-                        <div class="bg-[#6E6E73]/10 border border-[#6E6E73]/40 p-4 rounded-lg flex flex-col justify-between hover:border-[#5A738E] transition">
-                            <div>
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="{{ $badgeClass }} text-[10px] px-2 py-0.5 rounded-full font-semibold">
-                                        {{ $socialName }}
-                                    </span>
-                                    <span class="text-xs text-[#BFC0C0] font-medium">
-                                        {{ $alert->date->day ?? '?' }}/{{ $alert->date->month ?? '?' }}/{{ $alert->date->year ?? '?' }} - {{ $alert->date->hour ?? '' }}
-                                    </span>
-                                </div>
-                                @if (preg_match('/\.(jpe?g|png)$/i', $alert->mockup->mockup ?? ''))
-                                    <img src="{{ asset($alert->mockup->mockup) }}" alt="" loading="lazy" class="w-full h-40 object-cover rounded mb-3">
-                                @endif
-                                <p class="text-xs text-[#F0F1F2] line-clamp-2 mb-3">
-                                    {{ $alert->copyRecord->copy ?? 'Sin copy registrado' }}
-                                </p>
-                            </div>
-                            <div class="flex justify-between items-center pt-2 border-t border-[#6E6E73]/30">
-                                <span class="text-[10px] text-yellow-400 font-semibold flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span> Requiere acción
-                                </span>
-                                <a href="{{ route('calendar.show', $alert->id_calendar) }}" class="text-xs text-[#5A738E] hover:underline font-medium">
-                                    Revisar →
-                                </a>
-                            </div>
-                        </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <section class="rounded-2xl p-5 flex flex-col justify-between gap-4 bg-[#5A738E] text-[#F0F1F2] shadow-sm">
+                        <h2 class="text-sm">Publicados</h2>
+                        <p class="text-3xl font-semibold tabular-nums">{{ $publishedCount }}</p>
+                        <p class="text-xs">{{ $successRate }}% del mes</p>
+                    </section>
+                    @foreach ([['En proceso', $inProcessCount, 'Pendientes'], ['Con mockup', $withMockupCount, 'Listos visualmente'], ['Alertas activas', $pendingAlerts->count(), 'Requieren acción']] as [$title, $value, $badge])
+                        <section class="p-5 flex flex-col justify-between gap-4 {{ $card }}">
+                            <h2 class="text-sm {{ $muted }}">{{ $title }}</h2>
+                            <p class="text-3xl font-semibold tabular-nums">{{ $value }}</p>
+                            <p class="text-xs {{ $muted }}">{{ $badge }}</p>
+                        </section>
                     @endforeach
                 </div>
-            @else
-                <div class="py-8 text-center text-[#BFC0C0] text-sm">
-                    No hay publicaciones pendientes este mes
-                </div>
-            @endif
-        </div>
-    </div>
+
+                <section class="p-5 flex flex-col {{ $card }}">
+                    <h2 class="font-medium">Rendimiento por red</h2>
+                    <p class="text-xs {{ $muted }}">Publicados vs en proceso en {{ $monthName }}</p>
+                    <div class="mt-3 flex gap-4 text-xs {{ $muted }}">
+                        <span class="flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-sm bg-[#5A738E]"></i>Publicados</span>
+                        <span class="flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-sm bg-[#1C1C1E] dark:bg-[#F0F1F2]"></i>En proceso</span>
+                    </div>
+                    <div class="mt-4 flex flex-1 items-stretch justify-between gap-3 min-h-[10rem]">
+                        @foreach ($socialBreakdown as $red)
+                            <div class="flex flex-1 flex-col items-center gap-2" role="img" aria-label="{{ $red['label'] }}: {{ $red['published'] }} publicados, {{ $red['in_process'] }} en proceso">
+                                <div class="flex w-full flex-1 items-end justify-center gap-1 border-b border-[#BFC0C0]/40 dark:border-[#6E6E73]/40">
+                                    @foreach (['published' => 'bg-[#5A738E]', 'in_process' => 'bg-[#1C1C1E] dark:bg-[#F0F1F2]'] as $key => $color)
+                                        <div class="relative w-3 rounded-t-md {{ $color }}" style="height: {{ round($red[$key] / $chartMax * 85) }}%">
+                                            @if ($red[$key])<span class="absolute -top-4 inset-x-0 text-center text-[11px] tabular-nums">{{ $red[$key] }}</span>@endif
+                                        </div>
+                                    @endforeach
+                                </div>
+                                <span class="text-xs {{ $muted }}">{{ $red['label'] }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </section>
+            </div>
+
+            {{-- Fila 2 --}}
+            <div class="grid gap-4 lg:grid-cols-3">
+                <section class="self-start p-5 {{ $card }}">
+                    <h2 class="font-medium">Progreso del mes</h2>
+                    <div class="mt-4 h-2.5 overflow-hidden rounded-full bg-[#F0F1F2] dark:bg-[#1C1C1E]" role="progressbar" aria-valuenow="{{ $successRate }}" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del mes">
+                        <div class="h-full rounded-full bg-[#5A738E]" style="width: {{ $successRate }}%"></div>
+                    </div>
+                    <div class="mt-2 flex justify-between text-sm tabular-nums">
+                        <span>{{ $publishedCount }} / {{ $totalPlanned }}</span>
+                        <span class="{{ $muted }}">{{ $successRate }}%</span>
+                    </div>
+                </section>
+
+                <section class="lg:col-span-2 min-w-0 p-5 {{ $card }}" x-data="{ q: '' }">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="font-medium">Publicaciones recientes</h2>
+                        <input type="search" x-model="q" placeholder="Buscar" aria-label="Buscar por copy o red social" class="w-full sm:w-56 rounded-full border-[#BFC0C0]/60 dark:border-[#6E6E73]/60 bg-transparent px-4 py-1.5 text-sm focus:border-[#5A738E] focus:ring-[#5A738E]">
+                    </div>
+                    <div class="mt-3 overflow-x-auto">
+                        <table class="w-full min-w-[34rem] text-left text-sm">
+                            <thead class="text-xs {{ $muted }}">
+                                <tr>
+                                    @foreach (['ID', 'Contenido / copy', 'Red social', 'Estado', 'Fecha', 'Acción'] as $th)
+                                        <th scope="col" class="py-2 pr-3 font-medium">{{ $th }}</th>
+                                    @endforeach
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($recentActivities as $item)
+                                    @php
+                                        $network = collect(['instagram' => 'Instagram', 'tiktok' => 'TikTok', 'x' => 'X', 'linkedin' => 'LinkedIn', 'facebook' => 'Facebook'])
+                                            ->first(fn ($name, $key) => ! empty($item->socialMedia?->$key), 'General');
+                                        $copy = $item->copyRecord->copy ?? 'Sin copy registrado';
+                                        [$state, $stateClass] = match (true) {
+                                            $item->status === 'publicado' => ['Publicado', 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:border-emerald-500/60 dark:text-emerald-200'],
+                                            $item->ig_publish_status === 'failed' => ['Error', 'bg-red-100 text-red-800 dark:bg-red-950/80 dark:border-red-500/60 dark:text-red-200'],
+                                            default => ['En proceso', 'bg-[#5A738E]/15 text-[#3F5368] dark:bg-amber-950/80 dark:border-amber-500/60 dark:text-amber-200'],
+                                        };
+                                    @endphp
+                                    <tr class="border-t border-[#BFC0C0]/40 dark:border-[#6E6E73]/40" data-s="{{ mb_strtolower($copy.' '.$network) }}" x-show="$el.dataset.s.includes(q.trim().toLowerCase())">
+                                        <td class="py-2.5 pr-3 tabular-nums {{ $muted }}">#{{ $item->id_calendar }}</td>
+                                        <td class="py-2.5 pr-3 max-w-[16rem] truncate">{{ $copy }}</td>
+                                        <td class="py-2.5 pr-3">{{ $network }}</td>
+                                        <td class="py-2.5 pr-3"><span class="inline-block whitespace-nowrap rounded-full border border-transparent px-2.5 py-0.5 text-xs {{ $stateClass }}">{{ $state }}</span></td>
+                                        <td class="py-2.5 pr-3 whitespace-nowrap tabular-nums {{ $muted }}">{{ sprintf('%02d/%02d', $item->date->day, $item->date->month) }} {{ substr($item->date->hour, 0, 5) }}</td>
+                                        <td class="py-2.5"><a href="{{ route('calendar.show', $item->id_calendar) }}" class="font-medium text-[#5A738E] dark:text-[#BFC0C0] hover:underline">Ver</a></td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="6" class="py-8 text-center {{ $muted }}">No hay publicaciones este mes</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+</div>
 @endsection
