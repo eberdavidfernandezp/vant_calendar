@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="mb-6 text-center">
-        <h2 class="text-xl font-bold tracking-wide text-[#1C1C1E] uppercase">Crear Usuario</h2>
+        <h2 class="text-xl font-medium tracking-wide text-[#1C1C1E]">Crear Usuario</h2>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="space-y-4">
@@ -8,7 +8,7 @@
 
         <!-- Nombre completo -->
         <div>
-            <label for="name" class="block text-[11px] font-mono uppercase tracking-wider text-[#6E6E73] mb-1.5">
+            <label for="name" class="block text-[11px] text-[#6E6E73] mb-1.5">
                 Nombre completo
             </label>
             <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name"
@@ -20,7 +20,7 @@
 
         <!-- Correo electrónico -->
         <div>
-            <label for="email" class="block text-[11px] font-mono uppercase tracking-wider text-[#6E6E73] mb-1.5">
+            <label for="email" class="block text-[11px] text-[#6E6E73] mb-1.5">
                 Correo electrónico
             </label>
             <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="username"
@@ -32,7 +32,7 @@
 
         <!-- Contraseña -->
         <div>
-            <label for="password" class="block text-[11px] font-mono uppercase tracking-wider text-[#6E6E73] mb-1.5">
+            <label for="password" class="block text-[11px] text-[#6E6E73] mb-1.5">
                 Contraseña
             </label>
             <input id="password" type="password" name="password" required autocomplete="new-password"
@@ -44,7 +44,7 @@
 
         <!-- Confirmar contraseña -->
         <div>
-            <label for="password_confirmation" class="block text-[11px] font-mono uppercase tracking-wider text-[#6E6E73] mb-1.5">
+            <label for="password_confirmation" class="block text-[11px] text-[#6E6E73] mb-1.5">
                 Confirmar contraseña
             </label>
             <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
@@ -56,7 +56,7 @@
 
         <!-- Código de Administrador -->
         <div>
-            <label for="admin_code" class="block text-[11px] font-mono uppercase tracking-wider text-[#6E6E73] mb-1.5">
+            <label for="admin_code" class="block text-[11px] text-[#6E6E73] mb-1.5">
                 Código de Administrador
             </label>
             <div class="relative">
@@ -79,7 +79,7 @@
         <!-- Botón Registrar -->
         <div class="pt-2">
             <button type="submit"
-                class="w-full bg-[#1C1C1E] hover:bg-[#5A738E] text-[#F0F1F2] font-bold uppercase tracking-widest text-xs py-3.5 rounded-lg transition-all duration-300 shadow-sm">
+                class="w-full bg-[#1C1C1E] hover:bg-[#5A738E] text-[#F0F1F2] font-medium text-xs py-3 rounded-lg transition duration-300 shadow-sm">
                 Crear usuario
             </button>
         </div>

@@ -4,7 +4,7 @@
 <style>[x-cloak]{display:none!important}</style>
 @php $item = 'w-full text-left flex items-center gap-2.5 px-4 py-2.5 text-sm transition'; @endphp
 <div class="max-w-5xl mx-auto space-y-3 pb-40">
-  <div class="flex justify-between items-center gap-3"><h1 class="text-xl font-bold">Portfolio</h1><a href="{{ route('admin.portfolio.create') }}" class="bg-[#5A738E] text-white rounded-lg px-4 py-2">+ Nuevo proyecto</a></div>
+  <div class="flex justify-between items-center gap-3"><h1 class="text-xl font-medium">Portfolio</h1><a href="{{ route('admin.portfolio.create') }}" class="bg-[#5A738E] text-white rounded-lg px-4 py-2">+ Nuevo proyecto</a></div>
   @if (session('success') || session('ok'))<p role="status" class="border border-[#5A738E] rounded-lg p-2 text-sm">{{ session('success') ?? session('ok') }}</p>@endif
   @forelse ($projects as $project)
     <div x-data="{ open: false }" @click="open = !open" @click.outside="open = false" @keydown.escape.window="open = false" class="relative bg-white dark:bg-[#2C2C2E] border border-[#BFC0C0]/40 dark:border-[#6E6E73]/30 rounded-xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-[#5A738E] transition">
@@ -14,7 +14,7 @@
         <div class="w-14 h-14 rounded-lg border border-[#BFC0C0]/30 shrink-0"></div>
       @endif
       <div class="min-w-0 flex-1">
-        <p class="truncate font-bold text-[#1C1C1E] dark:text-[#F0F1F2]">{{ $project->client_name }}</p>
+        <p class="truncate font-medium text-[#1C1C1E] dark:text-[#F0F1F2]">{{ $project->client_name }}</p>
         <p class="truncate text-xs text-[#6E6E73] dark:text-[#BFC0C0]">{{ $project->status === 'completed' ? 'FINALIZADO' : 'EN CURSO' }} · {{ \App\Models\PortfolioProject::CATEGORIES[$project->category] ?? $project->category }}</p>
       </div>
       <button type="button" aria-haspopup="true" :aria-expanded="open" aria-label="Acciones de {{ $project->client_name }}" class="shrink-0 flex items-center gap-1.5">

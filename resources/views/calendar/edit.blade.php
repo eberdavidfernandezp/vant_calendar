@@ -9,7 +9,7 @@
         <!-- Encabezado y Menú Desplegable con Hover (Tres Puntos) -->
         <div class="flex justify-between items-center mb-6 bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-xl">
             <div>
-                <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-[#F0F1F2] flex items-center gap-2">
+                <h1 class="text-2xl md:text-3xl font-medium tracking-tight text-[#F0F1F2] w-fit border-t-2 border-current pt-2">
                     Editar Publicación
                 </h1>
                 <p class="text-xs text-[#BFC0C0] mt-1">Modifica los detalles del contenido programado</p>
@@ -19,7 +19,7 @@
             <div class="group relative flex items-center justify-end">
                 
                 <!-- Panel Desplegable con las Opciones (Solo Iconos / Enlaces Visuales) -->
-                <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[220px] group-hover:opacity-100 transition-all duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap flex items-center justify-around">
+                <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[220px] group-hover:opacity-100 transition duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap flex items-center justify-around">
                     
                     <!-- Ver Dashboard -->
                     <a href="{{ route('dashboard') }}" class="p-2 text-[#F0F1F2] hover:text-[#5A738E] hover:bg-[#6E6E73]/20 rounded-md transition flex flex-col items-center gap-1" title="Ver Dashboard">
@@ -138,7 +138,7 @@
             <!-- Mockup Opcional -->
             @include('calendar.components.media_input', ['hint' => 'Dejar en blanco para conservar el actual'])
 
-            <button type="submit" class="w-full bg-[#5A738E] hover:bg-[#5A738E]/80 text-[#F0F1F2] font-bold py-3 px-4 rounded transition duration-200 shadow">
+            <button type="submit" class="w-full bg-[#5A738E] hover:bg-[#5A738E]/80 text-[#F0F1F2] font-medium py-3 px-4 rounded transition duration-200 shadow">
                 Actualizar Registro
             </button>
         </form>

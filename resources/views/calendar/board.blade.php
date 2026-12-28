@@ -8,10 +8,10 @@
 <!-- Cabecera Principal y Navegación -->
 <div class="flex flex-col md:flex-row justify-between items-center gap-4 bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-xl mb-6">
     <div>
-        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-[#F0F1F2] flex items-center gap-2">
+        <h1 class="text-2xl md:text-3xl font-medium tracking-tight text-[#F0F1F2] w-fit border-t-2 border-current pt-2">
             Calendario
         </h1>
-        <p class="text-xs text-[#BFC0C0] mt-1">Centro de control, analítica y alertas de contenidos</p>
+        <p class="text-xs text-[#BFC0C0] mt-1">Tus publicaciones del mes en el calendario</p>
     </div>
 
     <!-- Selector de Mes y Menú Desplegable con Hover (Tres Puntos) -->
@@ -20,16 +20,16 @@
         <!-- Selector de Mes con Flechas Dinámicas en Hover -->
         <div class="group relative flex items-center justify-center bg-[#1C1C1E] border border-[#6E6E73]/50 rounded-lg px-6 py-2 shadow-sm min-w-[200px]">
             <a href="{{ route('calendar.board', ['year' => $prevMonth->year, 'month' => $prevMonth->format('m')]) }}" 
-               class="absolute left-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[#F0F1F2] hover:text-[#5A738E] p-1 font-bold text-sm" title="Mes Anterior">
+               class="absolute left-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[#F0F1F2] hover:text-[#5A738E] p-1 font-medium text-sm" title="Mes Anterior">
                 ‹
             </a>
 
-            <span class="text-xs sm:text-sm font-semibold text-[#F0F1F2] uppercase tracking-wider text-center">
+            <span class="text-xs sm:text-sm font-semibold text-[#F0F1F2] text-center">
                 {{ $monthName }}
             </span>
 
             <a href="{{ route('calendar.board', ['year' => $nextMonth->year, 'month' => $nextMonth->format('m')]) }}" 
-               class="absolute right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[#F0F1F2] hover:text-[#5A738E] p-1 font-bold text-sm" title="Mes Siguiente">
+               class="absolute right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[#F0F1F2] hover:text-[#5A738E] p-1 font-medium text-sm" title="Mes Siguiente">
                 ›
             </a>
         </div>
@@ -38,7 +38,7 @@
         <div class="group relative flex items-center justify-end">
             
             <!-- Panel Desplegable con las Opciones (Solo Iconos / Enlaces Visuales) -->
-            <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[220px] group-hover:opacity-100 transition-all duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap flex items-center justify-around">
+            <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[220px] group-hover:opacity-100 transition duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap flex items-center justify-around">
                 
                 <!-- Ver Dashboard -->
                 <a href="{{ route('dashboard') }}" class="p-2 text-[#F0F1F2] hover:text-[#5A738E] hover:bg-[#6E6E73]/20 rounded-md transition flex flex-col items-center gap-1" title="Ver Dashboard">
@@ -78,7 +78,7 @@
 
 <!-- Cuadrícula del Calendario Estilo Apple -->
 <div class="bg-[#1C1C1E] rounded-xl shadow-2xl border border-[#6E6E73]/40 overflow-hidden w-full">
-    <div class="grid grid-cols-7 border-b border-[#6E6E73]/30 text-center text-[9px] sm:text-[11px] font-medium text-[#BFC0C0] py-2.5 tracking-wider">
+    <div class="grid grid-cols-7 border-b border-[#6E6E73]/30 text-center text-[9px] sm:text-[11px] font-medium text-[#BFC0C0] py-2.5">
         <div>LUN</div>
         <div>MAR</div>
         <div>MIÉ</div>
@@ -117,17 +117,17 @@
                             $badgeStyle = 'bg-[#6E6E73]/30 text-[#F0F1F2] border border-[#6E6E73]/50';
                             $socialName = '';
                             if ($event->socialMedia) {
-                                if ($event->socialMedia->instagram) { $socialName = 'IG'; $badgeStyle = 'bg-pink-950/60 text-pink-300 border border-pink-800/60'; }
-                                elseif ($event->socialMedia->tiktok) { $socialName = 'TK'; $badgeStyle = 'bg-cyan-950/60 text-cyan-300 border border-cyan-800/60'; }
-                                elseif ($event->socialMedia->x) { $socialName = 'X'; $badgeStyle = 'bg-zinc-800 text-zinc-200 border border-zinc-700'; }
-                                elseif ($event->socialMedia->linkedin) { $socialName = 'IN'; $badgeStyle = 'bg-blue-950/60 text-blue-300 border border-blue-800/60'; }
-                                elseif ($event->socialMedia->facebook) { $socialName = 'FB'; $badgeStyle = 'bg-indigo-950/60 text-indigo-300 border border-indigo-800/60'; }
+                                if ($event->socialMedia->instagram) { $socialName = 'IG'; $badgeStyle = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                                elseif ($event->socialMedia->tiktok) { $socialName = 'TK'; $badgeStyle = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                                elseif ($event->socialMedia->x) { $socialName = 'X'; $badgeStyle = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                                elseif ($event->socialMedia->linkedin) { $socialName = 'IN'; $badgeStyle = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                                elseif ($event->socialMedia->facebook) { $socialName = 'FB'; $badgeStyle = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
                             }
                         @endphp
 
                         <a href="{{ route('calendar.show', $event->id_calendar) }}" class="block {{ $badgeStyle }} px-1 py-0.5 sm:py-1 rounded text-left transition hover:brightness-125 shadow-sm group">
                             <div class="flex items-center justify-between gap-1">
-                                <span class="text-[8px] sm:text-[9px] font-bold tracking-wider">
+                                <span class="text-[8px] sm:text-[9px] font-medium">
                                     {{ $socialName }}
                                 </span>
                                 <span class="text-[7px] sm:text-[8px] text-[#BFC0C0] hidden sm:inline">

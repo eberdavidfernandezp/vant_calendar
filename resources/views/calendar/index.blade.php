@@ -6,17 +6,17 @@
         <!-- Cabecera Principal y Navegación -->
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4 bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-xl">
             <div>
-                <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-[#F0F1F2] flex items-center gap-2">
+                <h1 class="text-2xl md:text-3xl font-medium tracking-tight text-[#F0F1F2] w-fit border-t-2 border-current pt-2">
                     Lista de Contenidos
                 </h1>
-                <p class="text-xs text-[#BFC0C0] mt-1">Centro de control, analítica y alertas de contenidos</p>
+                <p class="text-xs text-[#BFC0C0] mt-1">Tus publicaciones por fecha y hora</p>
             </div>
             
             <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
                 <!-- Contenedor con efecto Hover para desplegar la Lupa / Filtros -->
                 <div class="group relative flex items-center justify-end">
                     <!-- Panel Desplegable con Filtro de Estado -->
-                    <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[420px] group-hover:opacity-100 transition-all duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap">
+                    <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[420px] group-hover:opacity-100 transition duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap">
                         <form method="GET" action="{{ route('calendar.index') }}" class="flex items-center gap-2 w-full">
                             <input type="text" name="search" value="{{ request('search') }}" placeholder="Buscar por copy, CTA o feed..." class="w-full bg-[#1C1C1E] text-[#F0F1F2] border border-[#6E6E73] rounded p-1.5 text-xs focus:border-[#5A738E] focus:outline-none placeholder-[#BFC0C0]">
                             
@@ -33,7 +33,7 @@
                             </select>
 
                             @if(request('search') || request('sort') || request('status'))
-                                <a href="{{ route('calendar.index') }}" class="bg-[#6E6E73] hover:bg-[#BFC0C0] text-[#1C1C1E] font-bold px-2 py-1.5 rounded text-xs transition">
+                                <a href="{{ route('calendar.index') }}" class="bg-[#6E6E73] hover:bg-[#BFC0C0] text-[#1C1C1E] font-medium px-2 py-1.5 rounded text-xs transition">
                                     X
                                 </a>
                             @endif
@@ -55,7 +55,7 @@
                 <div class="group relative flex items-center justify-end">
                     
                     <!-- Panel Desplegable con las Opciones -->
-                    <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[220px] group-hover:opacity-100 transition-all duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap flex items-center justify-around">
+                    <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[220px] group-hover:opacity-100 transition duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap flex items-center justify-around">
                         
                         <!-- Ver Dashboard -->
                         <a href="{{ route('dashboard') }}" class="p-2 text-[#F0F1F2] hover:text-[#5A738E] hover:bg-[#6E6E73]/20 rounded-md transition flex flex-col items-center gap-1" title="Ver Dashboard">
@@ -102,7 +102,7 @@
                 <div class="inline-block min-w-full align-middle px-4 md:px-0">
                     <table class="min-w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-[#6E6E73] text-[#F0F1F2] text-xs md:text-sm uppercase tracking-wider">
+                            <tr class="border-b border-[#6E6E73] text-[#F0F1F2] text-xs md:text-sm">
                                 <th class="py-3 px-3">Fecha & Hora</th>
                                 <th class="py-3 px-3">Red Social</th>
                                 <th class="py-3 px-3 hidden lg:table-cell">Feed</th>
@@ -144,11 +144,11 @@
                                             $badgeClasses = 'bg-gray-700 text-gray-300';
                                             $socialName = 'N/A';
                                             if ($record->socialMedia) {
-                                                if ($record->socialMedia->instagram) { $socialName = 'Instagram'; $badgeClasses = 'bg-pink-950 text-pink-300 border border-pink-800'; }
-                                                elseif ($record->socialMedia->tiktok) { $socialName = 'TikTok'; $badgeClasses = 'bg-gray-950 text-cyan-300 border border-cyan-800'; }
-                                                elseif ($record->socialMedia->x) { $socialName = 'X'; $badgeClasses = 'bg-gray-900 text-gray-100 border border-gray-600'; }
-                                                elseif ($record->socialMedia->linkedin) { $socialName = 'LinkedIn'; $badgeClasses = 'bg-blue-950 text-blue-300 border border-blue-800'; }
-                                                elseif ($record->socialMedia->facebook) { $socialName = 'Facebook'; $badgeClasses = 'bg-indigo-950 text-indigo-300 border border-indigo-800'; }
+                                                if ($record->socialMedia->instagram) { $socialName = 'Instagram'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                                                elseif ($record->socialMedia->tiktok) { $socialName = 'TikTok'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                                                elseif ($record->socialMedia->x) { $socialName = 'X'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                                                elseif ($record->socialMedia->linkedin) { $socialName = 'LinkedIn'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                                                elseif ($record->socialMedia->facebook) { $socialName = 'Facebook'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
                                             }
                                         @endphp
                                         <span class="{{ $badgeClasses }} py-0.5 px-2.5 rounded-full text-[10px] md:text-xs font-semibold">
@@ -196,11 +196,11 @@
 
                                             @if(in_array($extension, ['jpeg', 'jpg', 'png']))
                                                 <a href="{{ asset($filePath) }}" target="_blank" title="Ver imagen completa" onclick="event.stopPropagation();">
-                                                    <img src="{{ asset($filePath) }}" alt="Mockup" class="w-10 h-10 md:w-12 md:h-12 object-cover rounded border border-[#6E6E73] hover:border-[#F0F1F2] transition shadow">
+                                                    <img src="{{ asset($filePath) }}" alt="Mockup" class="w-14 h-14 md:w-20 md:h-20 object-cover rounded border border-[#6E6E73] hover:border-[#F0F1F2] transition shadow">
                                                 </a>
                                             @elseif(in_array($extension, ['mp4', 'mov']))
                                                 <a href="{{ asset($filePath) }}" target="_blank" title="Ver video" onclick="event.stopPropagation();">
-                                                    <video src="{{ asset($filePath) }}" class="w-10 h-10 md:w-12 md:h-12 object-cover rounded border border-[#6E6E73] hover:border-[#F0F1F2] transition shadow" muted></video>
+                                                    <video src="{{ asset($filePath) }}" class="w-14 h-14 md:w-20 md:h-20 object-cover rounded border border-[#6E6E73] hover:border-[#F0F1F2] transition shadow" muted></video>
                                                 </a>
                                             @else
                                                 <a href="{{ asset($filePath) }}" target="_blank" class="text-[#F0F1F2] hover:underline text-xs" onclick="event.stopPropagation();">
@@ -217,14 +217,14 @@
                                         <form action="{{ route('calendar.toggleStatus', $record->id_calendar) }}" method="POST" class="inline">
                                             @csrf
                                             @method('PATCH')
-                                            <button type="submit" title="Haz clic para alternar el estado" class="focus:outline-none transition transform hover:scale-105">
+                                            <button type="submit" title="Haz clic para alternar el estado" class="focus:outline-none transition-opacity hover:opacity-80">
                                                 @if($record->status === 'publicado')
                                                     <span class="bg-green-950 text-green-300 border border-green-800 py-1 px-2.5 rounded-full text-[10px] md:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer">
-                                                        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Publicado 
+                                                        <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> Publicado 
                                                     </span>
                                                 @else
                                                     <span class="bg-yellow-950 text-yellow-300 border border-yellow-800 py-1 px-2.5 rounded-full text-[10px] md:text-xs font-semibold inline-flex items-center gap-1 cursor-pointer">
-                                                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse"></span> En Proceso 
+                                                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span> En Proceso 
                                                     </span>
                                                 @endif
                                             </button>

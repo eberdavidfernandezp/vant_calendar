@@ -7,7 +7,7 @@
         <!-- Encabezado y Menú Desplegable con Hover (Tres Puntos) -->
         <div class="flex justify-between items-center mb-6 bg-[#1C1C1E] p-5 rounded-xl border border-[#6E6E73] shadow-xl">
             <div>
-                <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-[#F0F1F2] flex items-center gap-2">
+                <h1 class="text-2xl md:text-3xl font-medium tracking-tight text-[#F0F1F2] w-fit border-t-2 border-current pt-2">
                     Detalles de la Publicación
                 </h1>
                 <p class="text-xs text-[#BFC0C0] mt-1">Información detallada del contenido seleccionado</p>
@@ -17,7 +17,7 @@
             <div class="group relative flex items-center justify-end">
                 
                 <!-- Panel Desplegable con las Opciones (Solo Iconos / Enlaces Visuales) -->
-                <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[220px] group-hover:opacity-100 transition-all duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap flex items-center justify-around">
+                <div class="absolute right-12 top-1/2 -translate-y-1/2 w-0 opacity-0 pointer-events-none group-hover:pointer-events-auto group-hover:w-[220px] group-hover:opacity-100 transition duration-300 ease-in-out bg-[#1C1C1E] border border-[#6E6E73] rounded-lg shadow-2xl p-2 z-40 overflow-hidden whitespace-nowrap flex items-center justify-around">
                     
                     <!-- Ver Dashboard -->
                     <a href="{{ route('dashboard') }}" class="p-2 text-[#F0F1F2] hover:text-[#5A738E] hover:bg-[#6E6E73]/20 rounded-md transition flex flex-col items-center gap-1" title="Ver Dashboard">
@@ -61,21 +61,21 @@
             <!-- Fila 0: Estado Interactivo -->
             <div class="flex justify-between items-center bg-[#6E6E73]/20 p-4 rounded border border-[#6E6E73]">
                 <div>
-                    <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Estado Actual</span>
+                    <span class="block text-xs text-[#BFC0C0] font-semibold">Estado Actual</span>
                     <span class="text-xs text-[#F0F1F2]">Haz clic en el botón para alternar el estatus rápidamente</span>
                 </div>
                 <div>
                     <form action="{{ route('calendar.toggleStatus', $calendar->id_calendar) }}" method="POST" class="inline">
                         @csrf
                         @method('PATCH')
-                        <button type="submit" title="Haz clic para alternar el estado" class="focus:outline-none transition transform hover:scale-105">
+                        <button type="submit" title="Haz clic para alternar el estado" class="focus:outline-none transition-opacity hover:opacity-80">
                             @if($calendar->status === 'publicado')
                                 <span class="bg-green-950 text-green-300 border border-green-800 py-1.5 px-3 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow">
-                                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Publicado 
+                                    <span class="w-2 h-2 rounded-full bg-green-400"></span> Publicado 
                                 </span>
                             @else
                                 <span class="bg-yellow-950 text-yellow-300 border border-yellow-800 py-1.5 px-3 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow">
-                                    <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> En Proceso 
+                                    <span class="w-2 h-2 rounded-full bg-yellow-400"></span> En Proceso 
                                 </span>
                             @endif
                         </button>
@@ -96,7 +96,7 @@
                 @endphp
                 <div class="flex flex-wrap justify-between items-center gap-3 bg-[#2C2C2E] p-4 rounded border border-[#6E6E73]">
                     <div>
-                        <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Instagram</span>
+                        <span class="block text-xs text-[#BFC0C0] font-semibold">Instagram</span>
                         <span class="inline-block mt-1 border py-1 px-3 rounded-full text-xs font-semibold {{ $igClasses }}">{{ $igLabel }}</span>
                         @if($calendar->ig_error_message)
                             <span class="block mt-2 text-xs border rounded px-2 py-1 bg-red-950/80 border-red-500/60 text-red-200">{{ $calendar->ig_error_message }}</span>
@@ -119,26 +119,26 @@
             <!-- Fila 1: Fecha, Hora y Red Social -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-[#6E6E73]/40 pb-4">
                 <div>
-                    <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Fecha</span>
+                    <span class="block text-xs text-[#BFC0C0] font-semibold">Fecha</span>
                     <span class="text-lg font-medium text-[#F0F1F2]">
                         {{ isset($calendar->date) ? $calendar->date->day . '/' . $calendar->date->month . '/' . $calendar->date->year : 'N/A' }}
                     </span>
                 </div>
                 <div>
-                    <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Hora (24h)</span>
+                    <span class="block text-xs text-[#BFC0C0] font-semibold">Hora (24h)</span>
                     <span class="text-lg font-medium text-[#F0F1F2]">{{ $calendar->date->hour ?? 'N/A' }}</span>
                 </div>
                 <div>
-                    <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Red Social</span>
+                    <span class="block text-xs text-[#BFC0C0] font-semibold">Red Social</span>
                     @php
                         $badgeClasses = 'bg-gray-700 text-gray-300';
                         $socialName = 'N/A';
                         if ($calendar->socialMedia) {
-                            if ($calendar->socialMedia->instagram) { $socialName = 'Instagram'; $badgeClasses = 'bg-pink-950 text-pink-300 border border-pink-800'; }
-                            elseif ($calendar->socialMedia->tiktok) { $socialName = 'TikTok'; $badgeClasses = 'bg-gray-950 text-cyan-300 border border-cyan-800'; }
-                            elseif ($calendar->socialMedia->x) { $socialName = 'X'; $badgeClasses = 'bg-gray-900 text-gray-100 border border-gray-600'; }
-                            elseif ($calendar->socialMedia->linkedin) { $socialName = 'LinkedIn'; $badgeClasses = 'bg-blue-950 text-blue-300 border border-blue-800'; }
-                            elseif ($calendar->socialMedia->facebook) { $socialName = 'Facebook'; $badgeClasses = 'bg-indigo-950 text-indigo-300 border border-indigo-800'; }
+                            if ($calendar->socialMedia->instagram) { $socialName = 'Instagram'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                            elseif ($calendar->socialMedia->tiktok) { $socialName = 'TikTok'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                            elseif ($calendar->socialMedia->x) { $socialName = 'X'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                            elseif ($calendar->socialMedia->linkedin) { $socialName = 'LinkedIn'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
+                            elseif ($calendar->socialMedia->facebook) { $socialName = 'Facebook'; $badgeClasses = 'bg-[#6E6E73]/20 text-[#F0F1F2] border border-[#6E6E73]/50'; }
                         }
                     @endphp
                     <span class="inline-block mt-1 {{ $badgeClasses }} py-1 px-3 rounded-full text-xs font-semibold">
@@ -150,7 +150,7 @@
             <!-- Fila 2: Tipo de Contenido y Recurso -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-[#6E6E73]/40 pb-4">
                 <div>
-                    <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Tipo de Contenido</span>
+                    <span class="block text-xs text-[#BFC0C0] font-semibold">Tipo de Contenido</span>
                     <span class="text-[#F0F1F2]">
                         @if($calendar->contentType)
                             @if($calendar->contentType->community) Community 
@@ -161,7 +161,7 @@
                     </span>
                 </div>
                 <div>
-                    <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Formato / Recurso</span>
+                    <span class="block text-xs text-[#BFC0C0] font-semibold">Formato / Recurso</span>
                     <span class="text-[#F0F1F2]">
                         @if($calendar->mediaResource)
                             @if($calendar->mediaResource->reel) Reel 
@@ -177,11 +177,11 @@
             <!-- Fila 3: Feed y CTA -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-[#6E6E73]/40 pb-4">
                 <div>
-                    <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Feed / Ubicación</span>
+                    <span class="block text-xs text-[#BFC0C0] font-semibold">Feed / Ubicación</span>
                     <span class="text-[#F0F1F2]">{{ $calendar->feed->feed_txt ?? 'N/A' }}</span>
                 </div>
                 <div>
-                    <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold">Llamado a la Acción (CTA)</span>
+                    <span class="block text-xs text-[#BFC0C0] font-semibold">Llamado a la Acción (CTA)</span>
                     <span class="inline-block mt-1 bg-[#6E6E73]/30 text-[#F0F1F2] border border-[#6E6E73] px-2.5 py-1 rounded text-xs">
                         {{ $calendar->cta->cta_txt ?? 'N/A' }}
                     </span>
@@ -190,7 +190,7 @@
 
             <!-- Fila 4: Copy completo -->
             <div class="border-b border-[#6E6E73]/40 pb-4">
-                <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold mb-1">Copy de la Publicación</span>
+                <span class="block text-xs text-[#BFC0C0] font-semibold mb-1">Copy de la Publicación</span>
                 <div class="bg-[#1C1C1E] p-4 rounded border border-[#6E6E73] text-[#F0F1F2] whitespace-pre-wrap text-sm leading-relaxed">
                     {{ $calendar->copyRecord->copy ?? 'N/A' }}
                 </div>
@@ -198,7 +198,7 @@
 
             <!-- Fila 5: Mockup / Archivo Visual Completo -->
             <div>
-                <span class="block text-xs uppercase tracking-wider text-[#BFC0C0] font-semibold mb-2">Mockup / Archivo Visual</span>
+                <span class="block text-xs text-[#BFC0C0] font-semibold mb-2">Mockup / Archivo Visual</span>
                 @if(!empty($calendar->mockup) && !empty(trim($calendar->mockup->mockup)))
                     @php
                         $filePath = $calendar->mockup->mockup;

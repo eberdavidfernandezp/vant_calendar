@@ -6,11 +6,11 @@
 <body class="bg-[#F0F1F2] min-h-screen flex flex-col justify-between text-[#1C1C1E]">
 <main class="flex-1 flex items-center justify-center px-4 py-10">
   <div class="in w-full max-w-md bg-white border border-[#BFC0C0] rounded-2xl p-8 shadow-xl">
-    <a href="{{ route('vant.home') }}" class="block text-center mb-6"><span class="text-4xl font-black tracking-tight">VANT</span><span class="block font-mono text-[11px] text-[#6E6E73]">// SISTEMA PRIVADO · VANT</span></a>
+    <a href="{{ route('vant.home') }}" class="block text-center mb-6"><span class="text-4xl font-semibold tracking-tight">VANT</span><span class="block text-[11px] text-[#6E6E73]">Sistema privado · VANT</span></a>
     {{ $slot }}
   </div>
 </main>
-<footer class="text-center text-[11px] font-mono text-[#6E6E73] py-4 border-t border-[#BFC0C0]/50">VANT | VENEZUELA</footer>
+<footer class="text-center text-[11px] text-[#6E6E73] py-4 border-t border-[#BFC0C0]/50">VANT | VENEZUELA</footer>
 <script>
 document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => { const i = b.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; b.setAttribute('aria-pressed', i.type === 'text'); });
 </script>
